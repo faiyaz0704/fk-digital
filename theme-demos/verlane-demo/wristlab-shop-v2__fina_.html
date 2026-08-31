@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Shop — Verlane BD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   DESIGN SYSTEM — IDENTICAL TO APPROVED HOMEPAGE
+═══════════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:#050505;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c9a84c,#8a6820);}
+::selection{background:#c9a84c22;color:#e8d5a0;}
+
+:root{
+  --gold:#c9a84c;
+  --gold2:#a8832a;
+  --gold3:#e8d5a0;
+  --gold4:#f5ead0;
+  --ink:#080808;
+  --ink2:#111111;
+  --ink3:#1a1a1a;
+  --ink4:#242424;
+  --ink5:#2e2e2e;
+  --stone:#8a8070;
+  --mist:#c4bfb0;
+  --cream:#f0ece0;
+  --white:#faf9f6;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+}
+
+body{background:var(--ink);color:var(--mist);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ─── CURSOR ─── */
+.cursor,.cursor-ring{will-change:transform;backface-visibility:hidden;}
+.cursor{position:fixed;top:0;left:0;width:6px;height:6px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:width .3s,height .3s,opacity .3s;}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid rgba(201,168,76,.35);border-radius:50%;pointer-events:none;z-index:9998;opacity:0;transition:opacity .3s;}
+.cursor.visible,.cursor-ring.visible{opacity:1;}
+.cursor.active{width:10px;height:10px;}
+.cursor-ring.active{width:50px;height:50px;border-color:rgba(201,168,76,.6);}
+@media(hover:none){.cursor,.cursor-ring{display:none;}}
+
+/* ─── NAVBAR (identical) ─── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:all .7s cubic-bezier(.16,1,.3,1);background:rgba(8,8,8,.92);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid rgba(201,168,76,.1);}
+.nav-logo{display:flex;flex-direction:column;text-decoration:none;gap:.05rem;}
+.nav-logo-main{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:.25em;color:var(--gold3);line-height:1;}
+.nav-logo-sub{font-family:var(--sans);font-size:.5rem;font-weight:300;letter-spacing:.6em;color:var(--stone);text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:3rem;}
+.nav-link{font-family:var(--sans);font-size:.65rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:rgba(196,191,176,.55);text-decoration:none;position:relative;transition:color .4s;}
+.nav-link::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:.5px;background:var(--gold);transition:right .5s cubic-bezier(.16,1,.3,1);}
+.nav-link:hover,.nav-link.active-link{color:var(--gold3);}
+.nav-link:hover::after,.nav-link.active-link::after{right:0;}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-icon{background:none;border:none;cursor:pointer;color:rgba(196,191,176,.5);transition:color .3s;padding:.25rem;display:flex;align-items:center;justify-content:center;}
+.nav-icon:hover{color:var(--gold);}
+.cart-count{width:16px;height:16px;background:var(--gold);border-radius:50%;font-size:.5rem;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;position:absolute;top:-6px;right:-6px;}
+.nav-cta{font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:.65rem 1.6rem;border:none;cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1);text-decoration:none;display:inline-block;}
+.nav-cta:hover{background:var(--gold3);transform:translateY(-1px);box-shadow:0 8px 30px rgba(201,168,76,.25);}
+
+/* ─── MOBILE NAV ─── */
+.mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--stone);padding:.25rem;}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(8,8,8,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.mob-menu.open{display:flex;}
+.mob-menu .nav-link{font-size:1.4rem;letter-spacing:.08em;padding:.75rem 1.5rem;min-height:44px;display:flex;align-items:center;}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}
+.reveal-delay-5{transition-delay:.5s;}
+.reveal-delay-6{transition-delay:.6s;}
+
+/* ─── SHARED TOKENS ─── */
+.max-w{max-width:1400px;margin:0 auto;}
+.section-eyebrow{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;}
+.eyebrow-line{width:2.5rem;height:1px;background:var(--gold);}
+.eyebrow-text{font-family:var(--sans);font-size:.58rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
+.section-title{font-family:var(--serif);font-size:clamp(2.2rem,4vw,4rem);font-weight:300;color:var(--white);line-height:1.1;letter-spacing:.02em;}
+.section-title em{font-style:italic;color:var(--gold3);}
+.btn-gold{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--sans);font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:1.1rem 2.5rem;border:none;cursor:pointer;position:relative;overflow:hidden;text-decoration:none;transition:all .5s cubic-bezier(.16,1,.3,1);}
+.btn-gold::before{content:'';position:absolute;inset:0;background:var(--gold3);transform:translateX(-101%);transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(201,168,76,.3);}
+.btn-gold:hover::before{transform:translateX(0);}
+.btn-gold span{position:relative;z-index:1;}
+.btn-ghost{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--sans);font-size:.65rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);background:transparent;padding:1.1rem 0;border:none;cursor:pointer;border-bottom:1px solid rgba(138,128,112,.25);text-decoration:none;transition:all .4s;}
+.btn-ghost:hover{color:var(--gold3);border-bottom-color:rgba(201,168,76,.5);}
+.gold-hr-lg{height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+
+/* ─── PRODUCT CARD (identical to homepage) ─── */
+.product-card{background:var(--ink2);position:relative;overflow:hidden;cursor:pointer;}
+.product-card-inner{padding:2.5rem 2rem 2rem;display:flex;flex-direction:column;height:100%;}
+.product-visual{flex:1;display:flex;align-items:center;justify-content:center;margin-bottom:1.75rem;position:relative;min-height:220px;}
+.product-visual::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.15),transparent);}
+.product-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.04),transparent);opacity:0;transition:opacity .5s;}
+.product-card:hover::before{opacity:1;}
+.product-card:hover .product-visual svg{transform:scale(1.04) translateY(-5px);}
+.product-visual svg{transition:transform .7s cubic-bezier(.16,1,.3,1);}
+.product-badge{position:absolute;top:0;left:0;font-family:var(--sans);font-size:.52rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:.3rem .9rem;}
+.product-name{font-family:var(--serif);font-size:1.2rem;font-weight:500;color:var(--white);letter-spacing:.03em;margin-bottom:.25rem;transition:color .3s;}
+.product-card:hover .product-name{color:var(--gold3);}
+.product-spec{font-family:var(--sans);font-size:.62rem;font-weight:300;letter-spacing:.08em;color:var(--stone);margin-bottom:1.25rem;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,168,76,.08);padding-top:1.1rem;}
+.product-price-label{font-family:var(--sans);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(138,128,112,.5);margin-bottom:.15rem;}
+.product-price{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--gold);}
+.add-btn{width:38px;height:38px;border:1px solid rgba(201,168,76,.2);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1);flex-shrink:0;}
+.add-btn:hover{background:var(--gold);border-color:var(--gold);}
+.add-btn:hover svg{stroke:#080808;}
+.add-btn svg{transition:stroke .3s;}
+
+/* ─── WISHLIST BUTTON ─── */
+.wish-btn{position:absolute;top:.75rem;right:.75rem;width:32px;height:32px;background:rgba(8,8,8,.6);border:1px solid rgba(201,168,76,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);backdrop-filter:blur(8px);}
+.product-card:hover .wish-btn{opacity:1;}
+.wish-btn:hover{background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.4);}
+.wish-btn.active svg{stroke:var(--gold);fill:rgba(201,168,76,.15);}
+
+/* ─── SHOP HERO BANNER ─── */
+.shop-hero{padding:11rem 4rem 5rem;background:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid rgba(201,168,76,.08);}
+.shop-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.025) 1px,transparent 1px);background-size:80px 80px;}
+.shop-hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 50% 0%,transparent 40%,var(--ink) 100%);}
+.shop-hero-inner{position:relative;z-index:1;}
+.breadcrumb{display:flex;align-items:center;gap:.75rem;margin-bottom:2.5rem;}
+.breadcrumb-item{font-family:var(--sans);font-size:.58rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);text-decoration:none;transition:color .3s;}
+.breadcrumb-item:hover{color:var(--gold);}
+.breadcrumb-sep{color:rgba(138,128,112,.3);font-size:.7rem;}
+.breadcrumb-current{color:var(--gold);}
+.shop-hero-count{font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-top:1rem;}
+.shop-hero-count span{color:var(--gold);}
+
+/* ─── SHOP LAYOUT ─── */
+.shop-layout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:80vh;align-items:start;}
+
+/* ─── SIDEBAR ─── */
+.shop-sidebar{position:sticky;top:6rem;padding:2rem 1rem 2rem 2.5rem;border-right:1px solid rgba(201,168,76,.04);max-height:calc(100vh - 7rem);overflow-y:auto;overflow-x:hidden;}
+/* Custom scrollbar for sidebar */
+.shop-sidebar::-webkit-scrollbar{width:1px;}
+.shop-sidebar::-webkit-scrollbar-thumb{background:rgba(201,168,76,.15);}
+.sidebar-section{margin-bottom:1.25rem;padding-bottom:1.25rem;}
+.sidebar-section:last-child{margin-bottom:0;padding-bottom:0;}
+.sidebar-title{
+  font-family:var(--sans);font-size:.54rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(196,191,176,.6);
+  margin-bottom:.85rem;padding-bottom:.6rem;
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+  border-bottom:1px solid rgba(201,168,76,.03);
+}
+.sidebar-title svg{transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.sidebar-title.collapsed svg{transform:rotate(-90deg);}
+.sidebar-body{overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),opacity .4s;}
+.sidebar-body.collapsed{max-height:0!important;opacity:0;}
+
+/* Filter checkbox */
+.filter-item{display:flex;align-items:center;justify-content:space-between;padding:.4rem 0;cursor:pointer;transition:all .3s;}
+.filter-item:hover .filter-label{color:var(--gold3);}
+.filter-check{width:15px;height:15px;border:1px solid rgba(201,168,76,.12);display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0;border-radius:2px;}
+.filter-check.checked{background:var(--gold);border-color:var(--gold);}
+.filter-check svg{display:none;}
+.filter-check.checked svg{display:block;}
+.filter-label{font-family:var(--sans);font-size:.66rem;font-weight:300;letter-spacing:.05em;color:var(--stone);transition:color .3s;flex:1;margin-left:.7rem;}
+.filter-count{font-family:var(--sans);font-size:.52rem;color:rgba(138,128,112,.3);letter-spacing:.04em;}
+
+/* Price range */
+.price-range-wrap{margin-top:.5rem;}
+.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem;}
+.price-input{background:rgba(255,255,255,.02);border:1px solid rgba(201,168,76,.08);padding:.5rem .75rem;font-family:var(--sans);font-size:.66rem;font-weight:300;color:var(--mist);width:100%;outline:none;transition:border-color .3s;letter-spacing:.04em;border-radius:1px;}
+.price-input:focus{border-color:rgba(201,168,76,.25);}
+.price-input::placeholder{color:rgba(138,128,112,.3);}
+.price-slider{-webkit-appearance:none;width:100%;height:1px;background:rgba(201,168,76,.1);outline:none;cursor:pointer;}
+.price-slider::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;background:var(--gold);border-radius:50%;cursor:pointer;transition:transform .3s;}
+.price-slider::-webkit-slider-thumb:hover{transform:scale(1.3);}
+.price-labels{display:flex;justify-content:space-between;margin-top:.6rem;}
+.price-label-val{font-family:var(--sans);font-size:.58rem;color:var(--stone);letter-spacing:.06em;}
+
+/* Active filters */
+.active-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
+.active-filter-tag{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--sans);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:.22rem .6rem;cursor:pointer;transition:all .3s;border-radius:1px;}
+.active-filter-tag:hover{background:var(--gold3);}
+.filter-clear-all{font-family:var(--sans);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(138,128,112,.35);background:none;border:none;cursor:pointer;padding:.35rem 0;transition:color .3s;display:block;margin-top:.4rem;}
+.filter-clear-all:hover{color:var(--gold);}
+
+/* ─── SHOP MAIN ─── */
+.shop-main{padding:3rem 4rem 3rem 3rem;}
+
+/* ─── TOPBAR (sort + view) ─── */
+.shop-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid rgba(201,168,76,.04);}
+.topbar-left{display:flex;align-items:center;gap:1.5rem;}
+.result-count{font-family:var(--sans);font-size:.65rem;font-weight:300;letter-spacing:.1em;color:var(--stone);}
+.result-count strong{color:var(--mist);font-weight:400;}
+.topbar-right{display:flex;align-items:center;gap:1.5rem;}
+
+/* Sort dropdown */
+.sort-wrap{position:relative;}
+.sort-btn{display:flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.62rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--stone);background:transparent;border:1px solid rgba(201,168,76,.08);padding:.55rem 1.1rem;cursor:pointer;transition:all .3s;}
+.sort-btn:hover,.sort-btn.open{border-color:rgba(201,168,76,.25);color:var(--mist);}
+.sort-btn svg{transition:transform .3s;}
+.sort-btn.open svg{transform:rotate(180deg);}
+.sort-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:var(--ink3);border:1px solid rgba(201,168,76,.12);min-width:220px;z-index:100;opacity:0;pointer-events:none;transform:translateY(-6px);transition:all .35s cubic-bezier(.16,1,.3,1);}
+.sort-dropdown.open{opacity:1;pointer-events:all;transform:translateY(0);}
+.sort-option{display:block;font-family:var(--sans);font-size:.62rem;font-weight:300;letter-spacing:.1em;color:var(--stone);padding:.75rem 1.25rem;cursor:pointer;transition:all .25s;border-bottom:1px solid rgba(201,168,76,.05);}
+.sort-option:last-child{border-bottom:none;}
+.sort-option:hover{color:var(--gold3);background:rgba(201,168,76,.04);padding-left:1.5rem;}
+.sort-option.active{color:var(--gold);}
+
+/* View toggle */
+.view-toggle{display:flex;gap:0;border:1px solid rgba(201,168,76,.12);}
+.view-btn{width:34px;height:34px;background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;color:rgba(138,128,112,.4);}
+.view-btn:hover{color:var(--stone);}
+.view-btn.active{background:rgba(201,168,76,.08);color:var(--gold);}
+.view-btn+.view-btn{border-left:1px solid rgba(201,168,76,.08);}
+
+/* ─── PRODUCTS GRID ─── */
+.products-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.06);}
+.products-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(201,168,76,.06);}
+.products-grid-list{display:flex;flex-direction:column;gap:1px;background:rgba(201,168,76,.06);}
+
+/* List view card */
+.product-card-list{background:var(--ink2);display:grid;grid-template-columns:200px 1fr auto;align-items:center;gap:2.5rem;padding:2rem 2.5rem;position:relative;overflow:hidden;cursor:pointer;transition:all .5s cubic-bezier(.16,1,.3,1);}
+.product-card-list::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,168,76,.03),transparent);opacity:0;transition:opacity .5s;}
+.product-card-list:hover::before{opacity:1;}
+.product-card-list:hover .product-name{color:var(--gold3);}
+.list-visual{display:flex;align-items:center;justify-content:center;height:160px;}
+.list-visual svg{transition:transform .7s cubic-bezier(.16,1,.3,1);}
+.product-card-list:hover .list-visual svg{transform:scale(1.05) translateY(-3px);}
+.list-info{flex:1;}
+.list-meta{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;}
+.list-actions{display:flex;flex-direction:column;align-items:flex-end;gap:1rem;}
+
+/* ─── PAGINATION ─── */
+.pagination{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:4rem;padding-top:3rem;border-top:1px solid rgba(201,168,76,.08);}
+.page-btn{width:38px;height:38px;border:1px solid rgba(201,168,76,.12);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:var(--serif);font-size:1rem;font-weight:300;color:var(--stone);transition:all .3s;}
+.page-btn:hover{border-color:rgba(201,168,76,.35);color:var(--gold3);}
+.page-btn.active{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+.page-ellipsis{font-family:var(--sans);font-size:.65rem;color:rgba(138,128,112,.3);padding:0 .5rem;}
+
+/* ─── EMPTY STATE ─── */
+.empty-state{padding:8rem 2rem;text-align:center;display:none;}
+.empty-state.visible{display:block;}
+.empty-state-icon{margin:0 auto 2rem;width:80px;height:80px;border:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;}
+
+
+/* ─── FOOTER (matches homepage) ─── */
+footer{background:var(--ink);border-top:1px solid rgba(201,168,76,.08);position:relative;overflow:hidden;}
+footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.2),transparent);}
+.footer-grid{display:grid;grid-template-columns:2.5fr 1fr 1fr;gap:4rem;padding-bottom:4rem;border-bottom:1px solid rgba(201,168,76,.06);}
+.footer-logo{font-family:var(--serif);font-size:1.9rem;font-weight:300;color:var(--gold3);letter-spacing:.2em;margin-bottom:.3rem;line-height:1;}
+.footer-desc{font-family:var(--sans);font-size:.74rem;font-weight:300;line-height:1.9;color:rgba(138,128,112,.55);max-width:260px;margin-bottom:2.25rem;}
+.footer-socials{display:flex;gap:.65rem;}
+.footer-social{width:34px;height:34px;border:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .3s,color .3s,background .3s;text-decoration:none;color:var(--stone);}
+.footer-social:hover{border-color:rgba(201,168,76,.4);color:var(--gold);background:rgba(201,168,76,.04);}
+.footer-col-title{font-family:var(--serif);font-size:.85rem;font-weight:500;color:var(--mist);letter-spacing:.1em;margin-bottom:1.75rem;padding-bottom:.75rem;border-bottom:1px solid rgba(201,168,76,.07);}
+.footer-link{display:block;font-family:var(--sans);font-size:.7rem;font-weight:300;letter-spacing:.05em;color:rgba(138,128,112,.5);text-decoration:none;margin-bottom:.85rem;transition:color .25s,letter-spacing .25s;}
+.footer-link:hover{color:var(--gold);letter-spacing:.08em;}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;}
+.footer-copy{font-family:var(--sans);font-size:.58rem;letter-spacing:.08em;color:rgba(138,128,112,.28);}
+.footer-legal{display:flex;gap:2rem;flex-wrap:wrap;}
+.footer-legal a{font-family:var(--sans);font-size:.58rem;letter-spacing:.08em;color:rgba(138,128,112,.28);text-decoration:none;transition:color .25s;}
+.footer-legal a:hover{color:var(--gold);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .shop-layout{grid-template-columns:1fr;}
+  .shop-sidebar{position:static;padding:2rem 1.5rem;border-right:none;border-bottom:1px solid rgba(201,168,76,.04);max-height:none;}
+  .shop-main{padding:2rem 1.5rem;}
+  .products-grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:3rem;}
+}
+@media(max-width:768px){
+  #nav{padding:1.5rem 1.5rem;}
+  .nav-links,.nav-cta{display:none;}
+  .mob-btn{display:flex;}
+  .shop-hero{padding:9rem 1.5rem 3rem;}
+  .products-grid-3,.products-grid-2{grid-template-columns:1fr;}
+  .product-card-list{grid-template-columns:1fr;gap:1rem;}
+  .list-visual{height:100px;}
+  .list-actions{flex-direction:row;align-items:center;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-brand{grid-column:1/-1;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:.75rem;}
+  .shop-topbar{flex-direction:column;align-items:flex-start;gap:1rem;}
+}
+
+/* ─── FILTER SIDEBAR MOBILE TOGGLE ─── */
+.sidebar-mob-toggle{display:none;align-items:center;gap:.75rem;font-family:var(--sans);font-size:.62rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);background:transparent;border:1px solid rgba(201,168,76,.15);padding:.65rem 1.25rem;cursor:pointer;transition:all .3s;margin-bottom:1.5rem;}
+.sidebar-mob-toggle:hover{border-color:rgba(201,168,76,.35);color:var(--mist);}
+@media(max-width:900px){.sidebar-mob-toggle{display:flex;}}
+
+/* ─── QUICK VIEW OVERLAY ─── */
+.quickview-overlay{position:fixed;inset:0;background:rgba(8,8,8,.92);z-index:2000;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;justify-content:center;padding:2rem;}
+.quickview-overlay.open{opacity:1;pointer-events:all;}
+.quickview-panel{background:var(--ink2);border:1px solid rgba(201,168,76,.1);max-width:900px;width:100%;display:grid;grid-template-columns:1fr 1fr;position:relative;transform:translateY(20px);transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.quickview-overlay.open .quickview-panel{transform:translateY(0);}
+.quickview-close{position:absolute;top:1.25rem;right:1.25rem;background:none;border:none;cursor:pointer;color:rgba(138,128,112,.5);transition:color .3s;z-index:1;}
+.quickview-close:hover{color:var(--gold);}
+.qv-visual{padding:3rem;display:flex;align-items:center;justify-content:center;background:var(--ink3);position:relative;}
+.qv-visual-corner{position:absolute;border-color:rgba(201,168,76,.1);border-style:solid;width:40px;height:40px;}
+.qv-visual-corner.tl{top:1.25rem;left:1.25rem;border-width:1px 0 0 1px;}
+.qv-visual-corner.tr{top:1.25rem;right:1.25rem;border-width:1px 1px 0 0;}
+.qv-visual-corner.bl{bottom:1.25rem;left:1.25rem;border-width:0 0 1px 1px;}
+.qv-visual-corner.br{bottom:1.25rem;right:1.25rem;border-width:0 1px 1px 0;}
+.qv-info{padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:center;}
+.qv-brand{font-family:var(--sans);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+.qv-name{font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--white);line-height:1.1;margin-bottom:.5rem;letter-spacing:.03em;}
+.qv-spec{font-family:var(--sans);font-size:.68rem;font-weight:300;color:var(--stone);letter-spacing:.08em;margin-bottom:1.5rem;}
+.qv-divider{height:1px;background:linear-gradient(90deg,rgba(201,168,76,.2),transparent);margin-bottom:1.5rem;}
+.qv-desc{font-family:var(--sans);font-size:.78rem;font-weight:300;line-height:1.8;color:var(--stone);margin-bottom:2rem;}
+.qv-price-row{display:flex;align-items:flex-end;gap:1.5rem;margin-bottom:2rem;}
+.qv-price{font-family:var(--serif);font-size:2.2rem;font-weight:300;color:var(--gold);line-height:1;}
+.qv-price-label{font-family:var(--sans);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(138,128,112,.4);margin-bottom:.4rem;}
+.qv-actions{display:flex;gap:.75rem;}
+.qv-wishlist{width:44px;height:44px;border:1px solid rgba(201,168,76,.2);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .4s;flex-shrink:0;}
+.qv-wishlist:hover{border-color:var(--gold);background:rgba(201,168,76,.08);}
+
+/* ─── LOADING STATE ─── */
+.skeleton{background:linear-gradient(90deg,var(--ink2) 25%,var(--ink3) 50%,var(--ink2) 75%);background-size:200% 100%;animation:shimmer 1.8s infinite;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* ─── MOBILE ENHANCEMENTS ─── */
+@media(max-width:768px){
+  #nav{padding-top:max(1rem,env(safe-area-inset-top));}
+  #nav.scrolled{padding-top:max(.75rem,env(safe-area-inset-top));}
+  .nav-icon{padding:.5rem;min-width:44px;min-height:44px;}
+  .mob-btn{min-width:44px;min-height:44px;align-items:center;justify-content:center;}
+  .add-btn{width:46px;height:46px;}
+  .wish-btn{width:40px;height:40px;}
+  .page-btn{min-width:44px;min-height:44px;}
+  .filter-item{padding:.55rem 0;min-height:44px;}
+  .filter-check{width:18px;height:18px;}
+  .price-input{font-size:max(.68rem,16px);}
+  .sort-btn{min-height:44px;}
+  .view-btn{min-width:44px;min-height:44px;}
+  .footer-social{width:40px;height:40px;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:.75rem;}
+  footer{padding-bottom:env(safe-area-inset-bottom,0);}
+  /* Quick View mobile */
+  .quickview-panel{grid-template-columns:1fr;max-height:90vh;overflow-y:auto;}
+  .qv-visual{min-height:250px;}
+}
+
+/* Below-fold rendering optimization */
+.technical-matrix,.trust-grid,footer{content-visibility:auto;contain-intrinsic-size:auto 400px;}
+
+/* Reduced motion support */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  .ticker-track{animation:none;}
+}
+
+/* ─── CANONICAL FOOTER STYLES ─── */
+footer{background:var(--ink, #0c0b08);border-top:1px solid rgba(201,168,76,.15);position:relative;margin-top:clamp(4rem, 8vw, 7rem);}
+.footer-gold-bar{height:2px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.15),rgba(201,168,76,.4),rgba(201,168,76,.15),transparent);}
+.footer-inner{max-width:1400px;margin:0 auto;padding:clamp(3.5rem,6vw,5rem) clamp(1.25rem,4vw,4rem) 3rem;}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:clamp(2.5rem,4vw,4.5rem);padding-bottom:3.5rem;border-bottom:1px solid rgba(201,168,76,.08);}
+.footer-logo-main{font-family:var(--serif, 'Cormorant Garamond', serif);font-size:1.8rem;font-weight:400;color:var(--gold3, #e8d5a0);letter-spacing:.2em;line-height:1;}
+.footer-logo-sub{font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:var(--stone, #8a8070);margin-top:.4rem;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-divider{width:2rem;height:1px;background:rgba(201,168,76,.2);margin:1.25rem 0;}
+.footer-desc{font-size:.78rem;color:rgba(138,128,112,.6);line-height:1.8;max-width:320px;margin-bottom:1.5rem;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-contact-row{margin-bottom:.75rem;}
+.footer-contact-label{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(138,128,112,.4);margin-bottom:.2rem;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-contact-val{font-family:var(--serif, 'Cormorant Garamond', serif);font-size:.95rem;color:var(--gold3, #e8d5a0);text-decoration:none;}
+.footer-socials{display:flex;gap:.75rem;margin-top:1.5rem;}
+.footer-social{width:32px;height:32px;border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;color:var(--stone, #8a8070);transition:all .3s;text-decoration:none;}
+.footer-social:hover{border-color:var(--gold, #c9a84c);color:var(--gold3, #e8d5a0);background:rgba(201,168,76,0.06);}
+.footer-col-title{font-family:var(--serif, 'Cormorant Garamond', serif);font-size:1rem;color:var(--white, #faf9f6);letter-spacing:.08em;margin-bottom:1.5rem;padding-bottom:.5rem;border-bottom:1px solid rgba(201,168,76,.08);}
+.footer-link{display:block;font-size:.76rem;color:rgba(138,128,112,.6);text-decoration:none;margin-bottom:.85rem;transition:color .3s;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-link:hover{color:var(--gold3, #e8d5a0);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:2.5rem;}
+.footer-bottom-left{display:flex;flex-direction:column;gap:.25rem;}
+.footer-copy{font-size:.65rem;color:rgba(138,128,112,.4);font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-made{font-size:.62rem;color:rgba(138,128,112,.25);letter-spacing:.05em;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-legal{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.footer-legal a{font-size:.65rem;color:rgba(138,128,112,.4);text-decoration:none;transition:color .3s;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-legal a:hover{color:var(--gold3, #e8d5a0);}
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr;gap:2.5rem;}
+}
+
+
+/* ─── SEARCH OVERLAY STYLES ─── */
+.search-overlay{position:fixed;inset:0;background:rgba(12,11,8,.96);backdrop-filter:blur(24px);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6rem 2rem 2rem;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;}
+.search-overlay.open{opacity:1;visibility:visible;}
+.search-modal{width:100%;max-width:680px;position:relative;}
+.search-input-wrap{position:relative;border-bottom:1px solid var(--gold, #c9a84c);padding-bottom:1rem;margin-bottom:2rem;}
+.search-input{width:100%;background:none;border:none;outline:none;font-family:var(--serif, 'Cormorant Garamond', serif);font-size:clamp(1.5rem,3vw,2.2rem);color:var(--white, #faf9f6);letter-spacing:.02em;}
+.search-input::placeholder{color:rgba(138,128,112,.4);font-style:italic;}
+.search-close{position:absolute;right:0;top:-3.5rem;background:none;border:none;color:var(--stone, #8a8070);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:.5rem;font-family:var(--sans, 'Outfit', sans-serif);}
+.search-close:hover{color:var(--gold3, #e8d5a0);}
+.search-suggestions{display:flex;flex-direction:column;gap:.75rem;}
+.search-tag-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:.5rem;}
+.search-tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .9rem;border:1px solid rgba(201,168,76,.15);color:var(--stone, #8a8070);text-decoration:none;transition:all .3s;font-family:var(--sans, 'Outfit', sans-serif);}
+.search-tag:hover{border-color:var(--gold, #c9a84c);color:var(--gold3, #e8d5a0);background:rgba(201,168,76,0.06);}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════ SEARCH OVERLAY ═══════ -->
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search Timepieces">
+  <div class="search-modal">
+    <button class="search-close" onclick="closeSearch()" aria-label="Close Search">Close <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="search-input-wrap">
+      <input type="text" class="search-input" id="search-query" placeholder="Search curated timepieces..." autofocus>
+    </div>
+    <div class="search-suggestions">
+      <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone, #8a8070);font-family:var(--sans, 'Outfit', sans-serif);">Popular Collections</div>
+      <div class="search-tag-row">
+        <a href="wristlab-shop-v2__fina_.html" class="search-tag">Chrono Noir Grand</a>
+        <a href="wristlab-shop-v2__fina_.html" class="search-tag">Aurum Dress Classic</a>
+        <a href="wristlab-shop-v2__fina_.html" class="search-tag">Veloce Sport</a>
+        <a href="wristlab-shop-v2__fina_.html" class="search-tag">Swiss Automatic</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<!-- Quick View Overlay -->
+<div class="quickview-overlay" id="qv-overlay">
+  <div class="quickview-panel" id="qv-panel">
+    <button class="quickview-close" onclick="closeQV()" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="qv-visual" id="qv-visual">
+      <div class="qv-visual-corner tl"></div>
+      <div class="qv-visual-corner tr"></div>
+      <div class="qv-visual-corner bl"></div>
+      <div class="qv-visual-corner br"></div>
+      <div id="qv-svg-wrap"></div>
+    </div>
+    <div class="qv-info">
+      <div class="qv-brand" id="qv-brand">VERLANE</div>
+      <h2 class="qv-name" id="qv-name">Chrono Noir Grand</h2>
+      <p class="qv-spec" id="qv-spec">Swiss Automatic · Sapphire Crystal · 42mm</p>
+      <div class="qv-divider"></div>
+      <p class="qv-desc" id="qv-desc">A masterpiece of horological precision, engineered for those who demand both performance and elegance in equal measure.</p>
+      <div class="qv-price-row">
+        <div>
+          <div class="qv-price-label">Starting from</div>
+          <div class="qv-price" id="qv-price">৳45,000</div>
+        </div>
+      </div>
+      <div class="qv-actions">
+        <a href="#" class="btn-gold" style="flex:1;justify-content:center;"><span>Add to Cart</span></a>
+        <button class="qv-wishlist" aria-label="Add to wishlist">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MOBILE MENU ═══════ -->
+<div class="mob-menu" id="mob-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <a href="wristlab_homepage-optimized-v5__final_.html" class="nav-link" onclick="closeMob()">Home</a>
+  <a href="wristlab-shop-v2__fina_.html" class="nav-link active-link" onclick="closeMob()">Shop</a>
+  <a href="wristlab-about-v2__final_.html" class="nav-link" onclick="closeMob()">About</a>
+  <a href="wristlab-contact-v2__final_.html" class="nav-link" onclick="closeMob()">Contact</a>
+  <button onclick="closeMob()" style="background:none;border:none;cursor:pointer;margin-top:2rem;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(138,128,112,.6)" stroke-width="1.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav id="nav">
+  <a href="wristlab_homepage-optimized-v5__final_.html" class="nav-logo">
+    <span class="nav-logo-main">VERLANE</span>
+    <span class="nav-logo-sub">Bangladesh</span>
+  </a>
+  <div class="nav-links">
+    <a href="wristlab_homepage-optimized-v5__final_.html" class="nav-link">Home</a>
+    <a href="wristlab-shop-v2__fina_.html" class="nav-link active-link">Shop</a>
+    <a href="wristlab-about-v2__final_.html" class="nav-link">About</a>
+    <a href="wristlab-contact-v2__final_.html" class="nav-link">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon" onclick="openSearch()" aria-label="Search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <a href="wristlab-checkout-v2__final_.html" class="nav-icon" aria-label="Cart" style="position:relative; text-decoration:none;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-count">2</span>
+    </a>
+    <a href="wristlab-shop-v2__fina_.html" class="nav-cta">Shop Now</a>
+    <button class="mob-btn" onclick="openMob()" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════ SHOP HERO BANNER ═══════ -->
+<div class="shop-hero">
+  <div class="shop-hero-grid"></div>
+  <div class="shop-hero-vignette"></div>
+  <div class="shop-hero-inner max-w">
+    <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+      <a href="wristlab_homepage-optimized-v5__final_.html" class="breadcrumb-item">Home</a>
+      <span class="breadcrumb-sep">—</span>
+      <span class="breadcrumb-item breadcrumb-current">All Timepieces</span>
+    </nav>
+    <div class="section-eyebrow reveal">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">The Collection</span>
+    </div>
+    <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,5rem);margin-bottom:.75rem;">
+      Every <em>Wrist</em> Has<br>Its Timepiece.
+    </h1>
+    <p class="reveal" style="font-family:var(--sans);font-size:.82rem;font-weight:300;color:var(--stone);max-width:480px;line-height:1.9;letter-spacing:.02em;margin-top:1rem;">
+      Curated from the world's most distinguished ateliers. Filter, discover, and own the piece that speaks your character.
+    </p>
+    <p class="shop-hero-count reveal" style="margin-top:1.5rem;">
+      Showing <span id="result-count-hero">24</span> timepieces
+    </p>
+  </div>
+</div>
+
+<!-- ═══════ MAIN SHOP LAYOUT ═══════ -->
+<div style="background:var(--ink);">
+  <div class="max-w">
+    <div class="shop-layout">
+
+      <!-- ─── SIDEBAR ─── -->
+      <aside class="shop-sidebar" id="sidebar">
+
+        <!-- Active filters -->
+        <div class="sidebar-section" id="active-filters-section" style="display:none;">
+          <div style="font-family:var(--sans);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--stone);margin-bottom:.75rem;">Active Filters</div>
+          <div class="active-filters" id="active-filters"></div>
+          <button class="filter-clear-all" onclick="clearAllFilters()">Clear All</button>
+        </div>
+
+        <!-- Availability -->
+        <div class="sidebar-section">
+          <div class="sidebar-title" onclick="toggleSection(this)">
+            Availability
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(138,128,112,.5)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="sidebar-body" style="max-height:200px;">
+            <div class="filter-item" onclick="toggleFilter(this,'In Stock')">
+              <div class="filter-check checked"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">In Stock</span>
+              <span class="filter-count">18</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Pre-Order')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Pre-Order</span>
+              <span class="filter-count">4</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Sold Out')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Sold Out</span>
+              <span class="filter-count">2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="sidebar-section">
+          <div class="sidebar-title collapsed" onclick="toggleSection(this)">
+            Brand
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(138,128,112,.5)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="sidebar-body collapsed" style="max-height:0px;">
+            <div class="filter-item" onclick="toggleFilter(this,'Casio')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Casio</span>
+              <span class="filter-count">6</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Seiko')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Seiko</span>
+              <span class="filter-count">8</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Citizen')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Citizen</span>
+              <span class="filter-count">5</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Orient')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Orient</span>
+              <span class="filter-count">4</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Tissot')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Tissot</span>
+              <span class="filter-count">3</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Fossil')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Fossil</span>
+              <span class="filter-count">4</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Longines')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Longines</span>
+              <span class="filter-count">2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="sidebar-section">
+          <div class="sidebar-title" onclick="toggleSection(this)">
+            Category
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(138,128,112,.5)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="sidebar-body" style="max-height:250px;">
+            <div class="filter-item" onclick="toggleFilter(this,'Luxury')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Luxury</span>
+              <span class="filter-count">8</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Sport')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Sport</span>
+              <span class="filter-count">7</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Dress')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Dress</span>
+              <span class="filter-count">6</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Smart')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Smart</span>
+              <span class="filter-count">3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="sidebar-section">
+          <div class="sidebar-title" onclick="toggleSection(this)">
+            Price Range
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(138,128,112,.5)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="sidebar-body" style="max-height:180px;">
+            <div class="price-range-wrap">
+              <div class="price-inputs">
+                <input class="price-input" type="text" placeholder="Min ৳" id="price-min">
+                <input class="price-input" type="text" placeholder="Max ৳" id="price-max">
+              </div>
+              <input type="range" class="price-slider" min="5000" max="200000" value="100000" id="price-slider" oninput="updatePrice(this.value)">
+              <div class="price-labels">
+                <span class="price-label-val">৳5,000</span>
+                <span class="price-label-val" id="price-val">৳1,00,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movement -->
+        <div class="sidebar-section">
+          <div class="sidebar-title collapsed" onclick="toggleSection(this)">
+            Movement
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(138,128,112,.5)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="sidebar-body collapsed" style="max-height:0px;">
+            <div class="filter-item" onclick="toggleFilter(this,'Automatic')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Automatic</span>
+              <span class="filter-count">10</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Quartz')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Quartz</span>
+              <span class="filter-count">9</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Mechanical')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Mechanical</span>
+              <span class="filter-count">4</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Solar')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Solar</span>
+              <span class="filter-count">5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div class="sidebar-section">
+          <div class="sidebar-title collapsed" onclick="toggleSection(this)">
+            Collection
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(138,128,112,.5)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="sidebar-body collapsed" style="max-height:0px;">
+            <div class="filter-item" onclick="toggleFilter(this,"Men\'s")">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Men's</span>
+              <span class="filter-count">14</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Ladies')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Ladies</span>
+              <span class="filter-count">7</span>
+            </div>
+            <div class="filter-item" onclick="toggleFilter(this,'Unisex')">
+              <div class="filter-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="filter-label">Unisex</span>
+              <span class="filter-count">3</span>
+            </div>
+          </div>
+        </div>
+
+      </aside><!-- /sidebar -->
+
+      <!-- ─── MAIN CONTENT ─── -->
+      <main class="shop-main">
+
+        <!-- Topbar -->
+        <div class="shop-topbar reveal">
+          <div class="topbar-left">
+            <p class="result-count">Showing <strong id="result-count">24</strong> of <strong>24</strong> timepieces</p>
+          </div>
+          <div class="topbar-right">
+            <!-- Sort -->
+            <div class="sort-wrap">
+              <button class="sort-btn" id="sort-btn" onclick="toggleSort()" aria-expanded="false">
+                <span id="sort-label">Most Relevant</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="sort-dropdown" id="sort-dropdown">
+                <span class="sort-option active" onclick="setSort(this,'Most Relevant')">Most Relevant</span>
+                <span class="sort-option" onclick="setSort(this,'Best Selling')">Best Selling</span>
+                <span class="sort-option" onclick="setSort(this,'Alphabetically A–Z')">Alphabetically A–Z</span>
+                <span class="sort-option" onclick="setSort(this,'Alphabetically Z–A')">Alphabetically Z–A</span>
+                <span class="sort-option" onclick="setSort(this,'Price: Low to High')">Price: Low to High</span>
+                <span class="sort-option" onclick="setSort(this,'Price: High to Low')">Price: High to Low</span>
+                <span class="sort-option" onclick="setSort(this,'Date: New to Old')">Date: New to Old</span>
+                <span class="sort-option" onclick="setSort(this,'Date: Old to New')">Date: Old to New</span>
+              </div>
+            </div>
+            <!-- View toggle -->
+            <div class="view-toggle" role="group" aria-label="View mode">
+              <button class="view-btn active" onclick="setView(this,'grid3')" aria-label="3 column grid">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+              <button class="view-btn" onclick="setView(this,'grid2')" aria-label="2 column grid">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="18"/><rect x="13" y="3" width="8" height="18"/></svg>
+              </button>
+              <button class="view-btn" onclick="setView(this,'list')" aria-label="List view">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Container -->
+        <div id="products-container" class="products-grid-3">
+
+          <!-- ── PRODUCT 1 ── -->
+          <div class="product-card reveal" data-name="Chrono Noir Grand" data-price="45000" data-badge="Bestseller" data-spec="Swiss Automatic · 42mm" data-desc="A masterpiece of horological precision for those who demand both performance and elegance." onclick="openQV(this)">
+            <div class="product-badge">Bestseller</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s1f" cx="38%" cy="35%"><stop offset="0%" stop-color="#1e1c14"/><stop offset="100%" stop-color="#080700"/></radialGradient>
+                    <linearGradient id="s1c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a2820"/><stop offset="100%" stop-color="#141210"/></linearGradient>
+                    <linearGradient id="s1b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4b060"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#8a6820"/></linearGradient>
+                  </defs>
+                  <path d="M82 58 Q86 28 88 8 L112 8 Q114 28 118 58 Z" fill="#141210"/>
+                  <rect x="55" y="54" width="90" height="162" rx="28" fill="url(#s1c)"/>
+                  <rect x="58" y="57" width="84" height="156" rx="26" fill="none" stroke="url(#s1b)" stroke-width="2"/>
+                  <rect x="147" y="118" width="9" height="32" rx="3" fill="#1a1814" stroke="rgba(201,168,76,.3)" stroke-width=".5"/>
+                  <rect x="65" y="64" width="70" height="148" rx="22" fill="url(#s1f)"/>
+                  <rect x="69" y="68" width="62" height="140" rx="20" fill="none" stroke="rgba(201,168,76,.06)" stroke-width=".5"/>
+                  <rect x="97" y="73" width="6" height="11" rx="1" fill="rgba(201,168,76,.8)"/>
+                  <rect x="133" y="130" width="11" height="6" rx="1" fill="rgba(201,168,76,.55)"/>
+                  <rect x="97" y="196" width="6" height="11" rx="1" fill="rgba(201,168,76,.55)"/>
+                  <rect x="56" y="130" width="11" height="6" rx="1" fill="rgba(201,168,76,.55)"/>
+                  <rect x="98" y="74" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(30,100,138)"/>
+                  <rect x="98" y="74" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(60,100,138)"/>
+                  <rect x="98" y="74" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(120,100,138)"/>
+                  <rect x="98" y="74" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(150,100,138)"/>
+                  <rect x="98" y="74" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(210,100,138)"/>
+                  <rect x="98" y="74" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(240,100,138)"/>
+                  <rect x="98" y="74" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(300,100,138)"/>
+                  <rect x="98" y="74" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(330,100,138)"/>
+                  <text x="100" y="114" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6.5" fill="rgba(201,168,76,.5)" letter-spacing="2">VERLANE</text>
+                  <ellipse cx="100" cy="156" rx="14" ry="10" fill="rgba(0,0,0,.35)" stroke="rgba(201,168,76,.12)" stroke-width=".5"/>
+                  <text x="100" y="159" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5" fill="rgba(201,168,76,.6)" letter-spacing="1">DATE</text>
+                  <line x1="100" y1="138" x2="100" y2="104" stroke="#e8d5a0" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="118" y2="138" stroke="#e8d5a0" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="95" y2="100" stroke="#c9a84c" stroke-width="1" stroke-linecap="round"/>
+                  <circle cx="100" cy="138" r="3.2" fill="#c9a84c"/>
+                  <circle cx="100" cy="138" r="1.4" fill="#0c0b08"/>
+                  <path d="M82 216 Q86 240 88 262 L112 262 Q114 240 118 216 Z" fill="#0e0d0a"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Chrono Noir Grand</p>
+                <p class="product-spec">Swiss Automatic · Sapphire Crystal · 42mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳45,000</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PRODUCT 2 ── -->
+          <div class="product-card reveal reveal-delay-1" data-name="Aurum Dress Classic" data-price="28500" data-badge="Limited" data-spec="Japanese Quartz · Gold PVD · 38mm" data-desc="Refined elegance in its purest form. A dress watch that commands attention in any room." onclick="openQV(this)">
+            <div class="product-badge" style="background:var(--ink3);color:var(--gold);border:1px solid rgba(201,168,76,.25);">Limited</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s2f" cx="38%" cy="35%"><stop offset="0%" stop-color="#2a2418"/><stop offset="100%" stop-color="#120e06"/></radialGradient>
+                    <linearGradient id="s2c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9a84c"/><stop offset="40%" stop-color="#a8832a"/><stop offset="100%" stop-color="#7a5c18"/></linearGradient>
+                  </defs>
+                  <path d="M82 58 Q86 28 88 8 L112 8 Q114 28 118 58 Z" fill="#2a2010"/>
+                  <rect x="55" y="54" width="90" height="162" rx="28" fill="url(#s2c)" opacity=".9"/>
+                  <rect x="58" y="57" width="84" height="156" rx="26" fill="none" stroke="rgba(255,240,180,.25)" stroke-width="1"/>
+                  <rect x="147" y="118" width="9" height="32" rx="3" fill="#c9a84c" stroke="rgba(255,240,180,.3)" stroke-width=".5"/>
+                  <rect x="65" y="64" width="70" height="148" rx="22" fill="url(#s2f)"/>
+                  <text x="100" y="84" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" font-weight="300" fill="rgba(201,168,76,.85)">XII</text>
+                  <text x="136" y="142" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" font-weight="300" fill="rgba(201,168,76,.7)">III</text>
+                  <text x="100" y="200" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" font-weight="300" fill="rgba(201,168,76,.7)">VI</text>
+                  <text x="64" y="142" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" font-weight="300" fill="rgba(201,168,76,.7)">IX</text>
+                  <text x="100" y="112" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6" font-style="italic" fill="rgba(201,168,76,.5)" letter-spacing="1.5">Verlane</text>
+                  <line x1="100" y1="138" x2="100" y2="100" stroke="#f5ead0" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="116" y2="138" stroke="#f5ead0" stroke-width="1.4" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="98" y2="96" stroke="rgba(201,168,76,.9)" stroke-width=".8"/>
+                  <circle cx="100" cy="138" r="2.2" fill="#c9a84c"/>
+                  <path d="M82 216 Q86 240 88 262 L112 262 Q114 240 118 216 Z" fill="#0e0a04"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Aurum Dress Classic</p>
+                <p class="product-spec">Japanese Quartz · Gold PVD Case · 38mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳28,500</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PRODUCT 3 ── -->
+          <div class="product-card reveal reveal-delay-2" data-name="Veloce Chrono Pro" data-price="38000" data-badge="New Arrival" data-spec="Swiss Chronograph · 200M · 44mm" data-desc="Built for those who live without limits. Precision engineered for land, sea, and beyond." onclick="openQV(this)">
+            <div class="product-badge">New Arrival</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s3f" cx="35%" cy="32%"><stop offset="0%" stop-color="#0d1828"/><stop offset="100%" stop-color="#050a12"/></radialGradient>
+                    <linearGradient id="s3c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e2530"/><stop offset="100%" stop-color="#0a0d14"/></linearGradient>
+                  </defs>
+                  <path d="M80 56 Q84 26 86 8 L114 8 Q116 26 120 56 Z" fill="#0e1018"/>
+                  <rect x="52" y="50" width="96" height="170" rx="16" fill="url(#s3c)"/>
+                  <rect x="55" y="53" width="90" height="164" rx="14" fill="none" stroke="rgba(74,96,128,.4)" stroke-width="1.5"/>
+                  <rect x="146" y="92" width="9" height="14" rx="2.5" fill="#151820" stroke="rgba(74,96,128,.3)" stroke-width=".5"/>
+                  <rect x="146" y="112" width="9" height="14" rx="2.5" fill="#151820" stroke="rgba(74,96,128,.3)" stroke-width=".5"/>
+                  <rect x="146" y="152" width="9" height="30" rx="2.5" fill="#151820" stroke="rgba(74,96,128,.3)" stroke-width=".5"/>
+                  <rect x="60" y="58" width="80" height="156" rx="12" fill="url(#s3f)"/>
+                  <rect x="97" y="68" width="6" height="12" rx="1" fill="rgba(201,168,76,.9)"/>
+                  <rect x="130" y="130" width="12" height="6" rx="1" fill="rgba(201,168,76,.7)"/>
+                  <rect x="97" y="192" width="6" height="12" rx="1" fill="rgba(201,168,76,.7)"/>
+                  <rect x="58" y="130" width="12" height="6" rx="1" fill="rgba(201,168,76,.7)"/>
+                  <ellipse cx="83" cy="136" rx="11" ry="11" fill="rgba(0,0,0,.4)" stroke="rgba(74,96,128,.15)" stroke-width=".5"/>
+                  <ellipse cx="117" cy="136" rx="11" ry="11" fill="rgba(0,0,0,.4)" stroke="rgba(74,96,128,.15)" stroke-width=".5"/>
+                  <text x="100" y="112" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6" fill="rgba(201,168,76,.4)" letter-spacing="2">VERLANE</text>
+                  <line x1="100" y1="136" x2="100" y2="96" stroke="#e8d5a0" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="100" y1="136" x2="122" y2="136" stroke="#e8d5a0" stroke-width="2.2" stroke-linecap="round"/>
+                  <line x1="100" y1="136" x2="97" y2="92" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/>
+                  <circle cx="100" cy="136" r="3.8" fill="#c9a84c"/>
+                  <circle cx="100" cy="136" r="1.8" fill="#050a12"/>
+                  <path d="M80 220 Q84 244 86 262 L114 262 Q116 244 120 220 Z" fill="#0a0c10"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Veloce Chrono Pro</p>
+                <p class="product-spec">Swiss Chronograph · 200M Water Resistant · 44mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳38,000</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PRODUCT 4 ── -->
+          <div class="product-card reveal reveal-delay-3" data-name="Violeta Moonphase" data-price="68000" data-badge="Exclusive" data-spec="Mechanical · Moon Phase · 40mm" data-desc="Where horology meets poetry. The moon captured on your wrist, forever chasing the celestial." onclick="openQV(this)">
+            <div class="product-badge" style="background:transparent;color:var(--gold);border:1px solid rgba(201,168,76,.3);">Exclusive</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s4f" cx="40%" cy="38%"><stop offset="0%" stop-color="#1a1420"/><stop offset="100%" stop-color="#080510"/></radialGradient>
+                    <linearGradient id="s4c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a2030"/><stop offset="100%" stop-color="#100c18"/></linearGradient>
+                    <linearGradient id="s4b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4b060"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#8a6820"/></linearGradient>
+                  </defs>
+                  <path d="M82 58 Q86 28 88 8 L112 8 Q114 28 118 58 Z" fill="#10080c"/>
+                  <rect x="55" y="54" width="90" height="162" rx="28" fill="url(#s4c)"/>
+                  <rect x="58" y="57" width="84" height="156" rx="26" fill="none" stroke="url(#s4b)" stroke-width="2"/>
+                  <rect x="147" y="118" width="9" height="32" rx="3" fill="#1a1020" stroke="rgba(201,168,76,.3)" stroke-width=".5"/>
+                  <rect x="65" y="64" width="70" height="148" rx="22" fill="url(#s4f)"/>
+                  <circle cx="80" cy="82" r=".7" fill="rgba(255,255,255,.4)"/>
+                  <circle cx="108" cy="75" r=".5" fill="rgba(255,255,255,.3)"/>
+                  <circle cx="122" cy="88" r=".7" fill="rgba(255,255,255,.35)"/>
+                  <circle cx="94" cy="94" r=".4" fill="rgba(255,255,255,.25)"/>
+                  <circle cx="70" cy="100" r=".6" fill="rgba(255,255,255,.3)"/>
+                  <rect x="74" y="172" width="52" height="30" rx="8" fill="rgba(0,0,0,.6)" stroke="rgba(201,168,76,.2)" stroke-width=".5"/>
+                  <circle cx="92" cy="187" r="12" fill="#c9a84c" opacity=".5"/>
+                  <circle cx="98" cy="187" r="10" fill="#080510"/>
+                  <circle cx="82" cy="181" r=".7" fill="rgba(255,255,255,.6)"/>
+                  <circle cx="86" cy="192" r=".5" fill="rgba(255,255,255,.5)"/>
+                  <circle cx="118" cy="185" r=".7" fill="rgba(255,255,255,.5)"/>
+                  <circle cx="100" cy="74" r="1.8" fill="rgba(201,168,76,.8)"/>
+                  <circle cx="136" cy="138" r="1.8" fill="rgba(201,168,76,.6)"/>
+                  <circle cx="100" cy="202" r="1.8" fill="rgba(201,168,76,.6)"/>
+                  <circle cx="64" cy="138" r="1.8" fill="rgba(201,168,76,.6)"/>
+                  <text x="100" y="114" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6" font-style="italic" fill="rgba(201,168,76,.45)" letter-spacing="1.5">Verlane</text>
+                  <text x="100" y="124" text-anchor="middle" font-family="Outfit,sans-serif" font-size="4" fill="rgba(138,128,112,.3)" letter-spacing="2">MOONPHASE</text>
+                  <line x1="100" y1="138" x2="100" y2="98" stroke="#f5ead0" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="118" y2="138" stroke="#f5ead0" stroke-width="1.4" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="98" y2="92" stroke="rgba(201,168,76,.9)" stroke-width=".9"/>
+                  <circle cx="100" cy="138" r="2.2" fill="#c9a84c"/>
+                  <path d="M82 216 Q86 240 88 262 L112 262 Q114 240 118 216 Z" fill="#0c0810"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Violeta Moonphase</p>
+                <p class="product-spec">Mechanical · Moon Phase · Diamond Bezel · 40mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳68,000</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PRODUCT 5 ── -->
+          <div class="product-card reveal reveal-delay-4" data-name="Obsidian GMT Dual" data-price="52000" data-badge="Pre-Order" data-spec="Swiss Automatic · GMT · 42mm" data-desc="Navigate time zones with effortless authority. The traveller's ultimate companion." onclick="openQV(this)">
+            <div class="product-badge" style="background:var(--ink4);color:var(--mist);border:1px solid rgba(196,191,176,.15);">Pre-Order</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s5f" cx="38%" cy="35%"><stop offset="0%" stop-color="#1a1c14"/><stop offset="100%" stop-color="#080900"/></radialGradient>
+                    <linearGradient id="s5c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#252822"/><stop offset="100%" stop-color="#121410"/></linearGradient>
+                    <linearGradient id="s5b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4b060"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#8a6820"/></linearGradient>
+                  </defs>
+                  <path d="M82 58 Q86 28 88 8 L112 8 Q114 28 118 58 Z" fill="#151814"/>
+                  <rect x="55" y="54" width="90" height="162" rx="28" fill="url(#s5c)"/>
+                  <rect x="58" y="57" width="84" height="156" rx="26" fill="none" stroke="url(#s5b)" stroke-width="2"/>
+                  <rect x="147" y="112" width="9" height="40" rx="3" fill="#181c14" stroke="rgba(201,168,76,.3)" stroke-width=".5"/>
+                  <rect x="65" y="64" width="70" height="148" rx="22" fill="url(#s5f)"/>
+                  <!-- GMT 24h ring -->
+                  <circle cx="100" cy="138" r="32" fill="none" stroke="rgba(201,168,76,.08)" stroke-width=".5"/>
+                  <rect x="97" y="74" width="6" height="10" rx="1" fill="rgba(201,168,76,.8)"/>
+                  <rect x="132" y="130" width="10" height="6" rx="1" fill="rgba(201,168,76,.55)"/>
+                  <rect x="97" y="196" width="6" height="10" rx="1" fill="rgba(201,168,76,.55)"/>
+                  <rect x="58" y="130" width="10" height="6" rx="1" fill="rgba(201,168,76,.55)"/>
+                  <text x="100" y="110" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6" fill="rgba(201,168,76,.45)" letter-spacing="2">VERLANE</text>
+                  <text x="100" y="120" text-anchor="middle" font-family="Outfit,sans-serif" font-size="4.5" fill="rgba(138,128,112,.3)" letter-spacing="2">G M T</text>
+                  <!-- GMT hand (red) -->
+                  <line x1="100" y1="138" x2="100" y2="95" stroke="#c0392b" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="100" cy="95" r="3" fill="#c0392b"/>
+                  <line x1="100" y1="138" x2="100" y2="102" stroke="#e8d5a0" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="120" y2="138" stroke="#e8d5a0" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="96" y2="98" stroke="#c9a84c" stroke-width="1" stroke-linecap="round"/>
+                  <circle cx="100" cy="138" r="3.2" fill="#c9a84c"/>
+                  <circle cx="100" cy="138" r="1.4" fill="#080900"/>
+                  <path d="M82 216 Q86 240 88 262 L112 262 Q114 240 118 216 Z" fill="#0e0e0c"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Obsidian GMT Dual</p>
+                <p class="product-spec">Swiss Automatic · Dual Time Zone · 42mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳52,000</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PRODUCT 6 ── -->
+          <div class="product-card reveal reveal-delay-5" data-name="Aurora Ladies Rose" data-price="22000" data-badge="In Stock" data-spec="Swiss Quartz · Rose Gold · 34mm" data-desc="A tribute to feminine grace. Lightweight, lustrous and impossibly refined." onclick="openQV(this)">
+            <div class="product-badge" style="background:rgba(180,100,140,.2);color:rgba(220,160,180,.8);border:1px solid rgba(180,100,140,.25);">Ladies</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s6f" cx="40%" cy="38%"><stop offset="0%" stop-color="#1e1418"/><stop offset="100%" stop-color="#0c0808"/></radialGradient>
+                    <linearGradient id="s6c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c07080"/><stop offset="40%" stop-color="#a05060"/><stop offset="100%" stop-color="#703040"/></linearGradient>
+                    <linearGradient id="s6b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e8b0c0"/><stop offset="50%" stop-color="#c88090"/><stop offset="100%" stop-color="#905060"/></linearGradient>
+                  </defs>
+                  <path d="M84 58 Q87 30 89 10 L111 10 Q113 30 116 58 Z" fill="#1e0c10"/>
+                  <rect x="58" y="54" width="84" height="162" rx="28" fill="url(#s6c)" opacity=".85"/>
+                  <rect x="61" y="57" width="78" height="156" rx="26" fill="none" stroke="url(#s6b)" stroke-width="1.5"/>
+                  <rect x="141" y="120" width="8" height="30" rx="3" fill="#c07080" stroke="rgba(232,176,192,.25)" stroke-width=".5"/>
+                  <rect x="67" y="64" width="66" height="148" rx="22" fill="url(#s6f)"/>
+                  <!-- Diamond dots -->
+                  <circle cx="100" cy="72" r="1.5" fill="rgba(220,160,180,.8)"/>
+                  <circle cx="130" cy="138" r="1.5" fill="rgba(220,160,180,.6)"/>
+                  <circle cx="100" cy="204" r="1.5" fill="rgba(220,160,180,.6)"/>
+                  <circle cx="70" cy="138" r="1.5" fill="rgba(220,160,180,.6)"/>
+                  <circle cx="122" cy="88" r=".9" fill="rgba(220,160,180,.4)"/>
+                  <circle cx="126" cy="108" r=".9" fill="rgba(220,160,180,.4)"/>
+                  <circle cx="126" cy="168" r=".9" fill="rgba(220,160,180,.4)"/>
+                  <circle cx="78" cy="88" r=".9" fill="rgba(220,160,180,.4)"/>
+                  <circle cx="74" cy="108" r=".9" fill="rgba(220,160,180,.4)"/>
+                  <text x="100" y="114" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6" font-style="italic" fill="rgba(220,160,180,.5)" letter-spacing="1.5">Verlane</text>
+                  <line x1="100" y1="138" x2="100" y2="102" stroke="#f5ead0" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="114" y2="138" stroke="#f5ead0" stroke-width="1.2" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="98" y2="98" stroke="rgba(220,160,180,.8)" stroke-width=".8"/>
+                  <circle cx="100" cy="138" r="2" fill="rgba(220,160,180,.9)"/>
+                  <path d="M84 216 Q87 240 89 260 L111 260 Q113 240 116 216 Z" fill="#180c10"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Aurora Ladies Rose</p>
+                <p class="product-spec">Swiss Quartz · Rose Gold Plated · 34mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳22,000</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PRODUCT 7 ── -->
+          <div class="product-card reveal" data-name="Heritage Pilot" data-price="55000" data-badge="Bestseller" data-spec="Mechanical · Aviator · 44mm" data-desc="Born from the golden age of flight. Every detail engineered for the modern aviator." onclick="openQV(this)">
+            <div class="product-badge">Bestseller</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s7f" cx="38%" cy="35%"><stop offset="0%" stop-color="#1a1a16"/><stop offset="100%" stop-color="#080808"/></radialGradient>
+                    <linearGradient id="s7c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#282828"/><stop offset="100%" stop-color="#141414"/></linearGradient>
+                  </defs>
+                  <path d="M80 56 Q84 26 86 8 L114 8 Q116 26 120 56 Z" fill="#181818"/>
+                  <rect x="52" y="50" width="96" height="170" rx="28" fill="url(#s7c)"/>
+                  <rect x="55" y="53" width="90" height="164" rx="26" fill="none" stroke="rgba(201,168,76,.35)" stroke-width="1.5"/>
+                  <!-- Large crown -->
+                  <rect x="146" y="108" width="12" height="44" rx="4" fill="#1c1c1c" stroke="rgba(201,168,76,.3)" stroke-width=".5"/>
+                  <rect x="60" y="58" width="80" height="156" rx="22" fill="url(#s7f)"/>
+                  <!-- Triangle markers -->
+                  <polygon points="100,74 104,84 96,84" fill="rgba(201,168,76,.85)"/>
+                  <rect x="128" y="130" width="12" height="6" rx="1" fill="rgba(201,168,76,.6)"/>
+                  <rect x="97" y="192" width="6" height="12" rx="1" fill="rgba(201,168,76,.6)"/>
+                  <rect x="60" y="130" width="12" height="6" rx="1" fill="rgba(201,168,76,.6)"/>
+                  <!-- Minute track -->
+                  <circle cx="100" cy="136" r="34" fill="none" stroke="rgba(201,168,76,.06)" stroke-width="5" stroke-dasharray="2 3"/>
+                  <text x="100" y="110" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6" fill="rgba(201,168,76,.4)" letter-spacing="2">VERLANE</text>
+                  <text x="100" y="120" text-anchor="middle" font-family="Outfit,sans-serif" font-size="4" fill="rgba(138,128,112,.3)" letter-spacing="2">AVIATOR</text>
+                  <!-- Bold pilot hands -->
+                  <line x1="100" y1="136" x2="100" y2="96" stroke="#e8d5a0" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="100" y1="136" x2="124" y2="136" stroke="#e8d5a0" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="100" y1="136" x2="96" y2="92" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="100" cy="136" r="5" fill="#c9a84c"/>
+                  <circle cx="100" cy="136" r="2.5" fill="#080808"/>
+                  <path d="M80 220 Q84 244 86 262 L114 262 Q116 244 120 220 Z" fill="#141414"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Heritage Pilot</p>
+                <p class="product-spec">Mechanical · Aviator Edition · 44mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳55,000</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PRODUCT 8 ── -->
+          <div class="product-card reveal reveal-delay-1" data-name="Diver Pro 300" data-price="41500" data-badge="New Arrival" data-spec="Automatic · 300M Diver · 44mm" data-desc="Forged for the deep. ISO 6425 certified diving precision with uncompromising elegance." onclick="openQV(this)">
+            <div class="product-badge">New Arrival</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s8f" cx="35%" cy="32%"><stop offset="0%" stop-color="#081828"/><stop offset="100%" stop-color="#020810"/></radialGradient>
+                    <linearGradient id="s8c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a2530"/><stop offset="100%" stop-color="#0a1018"/></linearGradient>
+                    <linearGradient id="s8b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5080b0"/><stop offset="50%" stop-color="#2a5080"/><stop offset="100%" stop-color="#1a3060"/></linearGradient>
+                  </defs>
+                  <path d="M80 56 Q84 26 86 8 L114 8 Q116 26 120 56 Z" fill="#0e1420"/>
+                  <!-- Rotating bezel -->
+                  <rect x="50" y="48" width="100" height="174" rx="32" fill="url(#s8c)"/>
+                  <rect x="53" y="51" width="94" height="168" rx="30" fill="none" stroke="url(#s8b)" stroke-width="2"/>
+                  <!-- Bezel markings -->
+                  <rect x="98" y="53" width="4" height="8" rx=".5" fill="rgba(201,168,76,.9)"/>
+                  <!-- Crown with guards -->
+                  <rect x="148" y="116" width="10" height="38" rx="3" fill="#151e28" stroke="rgba(80,128,176,.3)" stroke-width=".5"/>
+                  <rect x="144" y="110" width="4" height="8" rx="2" fill="#1a2530"/>
+                  <rect x="144" y="152" width="4" height="8" rx="2" fill="#1a2530"/>
+                  <rect x="58" y="58" width="84" height="154" rx="26" fill="url(#s8f)"/>
+                  <!-- Diver indices (luminous lumps) -->
+                  <rect x="97" y="66" width="6" height="14" rx="2" fill="rgba(201,168,76,.9)"/>
+                  <rect x="131" y="128" width="14" height="6" rx="2" fill="rgba(201,168,76,.7)"/>
+                  <rect x="97" y="190" width="6" height="14" rx="2" fill="rgba(201,168,76,.7)"/>
+                  <rect x="55" y="128" width="14" height="6" rx="2" fill="rgba(201,168,76,.7)"/>
+                  <!-- Diamonds at 1,2,4,5,7,8,10,11 -->
+                  <rect x="97" y="67" width="6" height="8" rx="1" fill="rgba(201,168,76,.3)" transform="rotate(30,100,136)"/>
+                  <rect x="97" y="67" width="6" height="8" rx="1" fill="rgba(201,168,76,.3)" transform="rotate(60,100,136)"/>
+                  <rect x="97" y="67" width="6" height="8" rx="1" fill="rgba(201,168,76,.3)" transform="rotate(120,100,136)"/>
+                  <rect x="97" y="67" width="6" height="8" rx="1" fill="rgba(201,168,76,.3)" transform="rotate(150,100,136)"/>
+                  <rect x="97" y="67" width="6" height="8" rx="1" fill="rgba(201,168,76,.3)" transform="rotate(210,100,136)"/>
+                  <rect x="97" y="67" width="6" height="8" rx="1" fill="rgba(201,168,76,.3)" transform="rotate(240,100,136)"/>
+                  <rect x="97" y="67" width="6" height="8" rx="1" fill="rgba(201,168,76,.3)" transform="rotate(300,100,136)"/>
+                  <rect x="97" y="67" width="6" height="8" rx="1" fill="rgba(201,168,76,.3)" transform="rotate(330,100,136)"/>
+                  <text x="100" y="112" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6" fill="rgba(201,168,76,.4)" letter-spacing="2">VERLANE</text>
+                  <text x="100" y="121" text-anchor="middle" font-family="Outfit,sans-serif" font-size="4" fill="rgba(80,128,176,.4)" letter-spacing="2">300M DIVER</text>
+                  <!-- Bold diver hands -->
+                  <line x1="100" y1="136" x2="100" y2="94" stroke="#e8d5a0" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="100" y1="136" x2="126" y2="136" stroke="#e8d5a0" stroke-width="2.8" stroke-linecap="round"/>
+                  <line x1="100" y1="136" x2="96" y2="90" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="100" cy="136" r="5" fill="#c9a84c"/>
+                  <circle cx="100" cy="136" r="2.5" fill="#020810"/>
+                  <path d="M80 222 Q84 246 86 262 L114 262 Q116 246 120 222 Z" fill="#0c1018"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Diver Pro 300</p>
+                <p class="product-spec">Automatic · ISO 6425 · 300M Depth · 44mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳41,500</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PRODUCT 9 ── -->
+          <div class="product-card reveal reveal-delay-2" data-name="Classique Perpetual" data-price="85000" data-badge="Collector" data-spec="Swiss Mechanical · Perpetual · 39mm" data-desc="A perpetual calendar that never requires correction. Mechanical poetry for the ages." onclick="openQV(this)">
+            <div class="product-badge" style="background:rgba(201,168,76,.12);color:var(--gold);border:1px solid rgba(201,168,76,.25);">Collector</div>
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)" aria-label="Wishlist">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="product-card-inner">
+              <div class="product-visual">
+                <svg viewBox="0 0 200 270" width="160">
+                  <defs>
+                    <radialGradient id="s9f" cx="40%" cy="38%"><stop offset="0%" stop-color="#20180c"/><stop offset="100%" stop-color="#100c04"/></radialGradient>
+                    <linearGradient id="s9c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9a84c"/><stop offset="30%" stop-color="#a8832a"/><stop offset="100%" stop-color="#7a5c18"/></linearGradient>
+                  </defs>
+                  <path d="M83 58 Q87 28 89 8 L111 8 Q113 28 117 58 Z" fill="#20160a"/>
+                  <rect x="57" y="54" width="86" height="162" rx="30" fill="url(#s9c)" opacity=".88"/>
+                  <rect x="60" y="57" width="80" height="156" rx="28" fill="none" stroke="rgba(255,240,160,.2)" stroke-width="1"/>
+                  <rect x="147" y="120" width="9" height="30" rx="3" fill="#c9a84c" stroke="rgba(255,240,160,.3)" stroke-width=".5"/>
+                  <rect x="66" y="64" width="68" height="148" rx="24" fill="url(#s9f)"/>
+                  <circle cx="100" cy="138" r="34" fill="none" stroke="rgba(201,168,76,.06)" stroke-width=".5"/>
+                  <circle cx="100" cy="138" r="28" fill="none" stroke="rgba(201,168,76,.04)" stroke-width=".5"/>
+                  <!-- Subdials -->
+                  <ellipse cx="100" cy="106" rx="14" ry="10" fill="rgba(0,0,0,.4)" stroke="rgba(201,168,76,.15)" stroke-width=".5"/>
+                  <text x="100" y="109" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5" fill="rgba(201,168,76,.55)" letter-spacing="1">MON</text>
+                  <ellipse cx="100" cy="170" rx="14" ry="10" fill="rgba(0,0,0,.4)" stroke="rgba(201,168,76,.12)" stroke-width=".5"/>
+                  <text x="100" y="173" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5" fill="rgba(201,168,76,.45)" letter-spacing="1">DATE</text>
+                  <!-- Roman numerals -->
+                  <text x="100" y="80" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="7.5" fill="rgba(201,168,76,.8)">XII</text>
+                  <text x="134" y="142" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="7.5" fill="rgba(201,168,76,.65)">III</text>
+                  <text x="64" y="142" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="7.5" fill="rgba(201,168,76,.65)">IX</text>
+                  <text x="100" y="130" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6" font-style="italic" fill="rgba(201,168,76,.4)" letter-spacing="1">Classique</text>
+                  <line x1="100" y1="138" x2="100" y2="100" stroke="#f5ead0" stroke-width="1.6" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="116" y2="138" stroke="#f5ead0" stroke-width="1.3" stroke-linecap="round"/>
+                  <line x1="100" y1="138" x2="98" y2="96" stroke="rgba(201,168,76,.9)" stroke-width=".8"/>
+                  <circle cx="100" cy="138" r="2.2" fill="#c9a84c"/>
+                  <path d="M83 216 Q87 240 89 262 L111 262 Q113 240 117 216 Z" fill="#160e04"/>
+                </svg>
+              </div>
+              <div>
+                <p class="product-name">Classique Perpetual</p>
+                <p class="product-spec">Swiss Mechanical · Perpetual Calendar · 39mm</p>
+                <div class="product-footer">
+                  <div><p class="product-price-label">Starting from</p><p class="product-price">৳85,000</p></div>
+                  <button class="add-btn" onclick="event.stopPropagation()" aria-label="Add to cart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /products-container -->
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-state-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,.3)" stroke-width="1.2"><circle cx="12" cy="12" r="7"/><polyline points="12 9 12 12 14 13"/><line x1="9" y1="2" x2="15" y2="2" stroke-width="1.5"/><line x1="9" y1="22" x2="15" y2="22" stroke-width="1.5"/></svg>
+          </div>
+          <h3 style="font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--white);margin-bottom:.75rem;">No timepieces found</h3>
+          <p style="font-family:var(--sans);font-size:.8rem;font-weight:300;color:var(--stone);margin-bottom:2rem;">Refine your filters or explore our full collection.</p>
+          <button onclick="clearAllFilters()" class="btn-gold"><span>Clear All Filters</span></button>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination reveal">
+          <button class="page-btn" aria-label="Previous page">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="page-btn active" onclick="setPage(this)">1</button>
+          <button class="page-btn" onclick="setPage(this)">2</button>
+          <button class="page-btn" onclick="setPage(this)">3</button>
+          <span class="page-ellipsis">···</span>
+          <button class="page-btn" onclick="setPage(this)">8</button>
+          <button class="page-btn" aria-label="Next page">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+      </main><!-- /shop-main -->
+    </div><!-- /shop-layout -->
+  </div><!-- /max-w -->
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-gold-bar"></div>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand column -->
+      <div>
+        <div class="footer-logo-main">VERLANE</div>
+        <div class="footer-logo-sub">Bangladesh · Est. 2020</div>
+        <div class="footer-divider"></div>
+        <p class="footer-desc">Bangladesh's most trusted destination for premium and luxury wristwatches. Your wrist deserves the finest.</p>
+        <div class="footer-contact-row">
+          <div class="footer-contact-label">WhatsApp & Call</div>
+          <a href="tel:+8801700000000" class="footer-contact-val">+880 1700-000000</a>
+        </div>
+        <div class="footer-contact-row" style="margin-top:.5rem;">
+          <div class="footer-contact-label">Email</div>
+          <a href="mailto:hello@verlanebd.com" class="footer-contact-val" style="font-size:.8rem;font-family:var(--sans, 'Outfit', sans-serif);color:rgba(138,128,112,.5);letter-spacing:.04em;">hello@verlanebd.com</a>
+        </div>
+        <div class="footer-socials">
+          <a class="footer-social" href="#" aria-label="Verlane BD on Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a class="footer-social" href="#" aria-label="Verlane BD on Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="footer-social" href="#" aria-label="Verlane BD on YouTube">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+          <a class="footer-social" href="#" aria-label="Verlane BD on TikTok">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop column -->
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">All Watches</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Luxury Timepieces</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Sport Watches</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Dress Watches</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Smart Watches</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Gift Sets</a>
+      </div>
+
+      <!-- Client Care column -->
+      <div>
+        <div class="footer-col-title">Client Care</div>
+        <a class="footer-link" href="wristlab-contact-v2__final_.html">Contact Us</a>
+        <a class="footer-link" href="wristlab-track-order-v2__final_.html">Track My Order</a>
+        <a class="footer-link" href="javascript:void(0)" style="cursor:default;opacity:0.5;">Return Policy</a>
+        <a class="footer-link" href="javascript:void(0)" style="cursor:default;opacity:0.5;">Warranty</a>
+        <a class="footer-link" href="javascript:void(0)" style="cursor:default;opacity:0.5;">FAQ</a>
+        <!-- Payment methods -->
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(201,168,76,.06);">
+          <div style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(138,128,112,.3);margin-bottom:.9rem;">Accepted Payments</div>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+            <span style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.56rem;letter-spacing:.08em;color:rgba(138,128,112,.38);padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08);">bKash</span>
+            <span style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.56rem;letter-spacing:.08em;color:rgba(138,128,112,.38);padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08);">Nagad</span>
+            <span style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.56rem;letter-spacing:.08em;color:rgba(138,128,112,.38);padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08);">Card</span>
+            <span style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.56rem;letter-spacing:.08em;color:rgba(138,128,112,.38);padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08);">COD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <p class="footer-copy">© 2025 Verlane BD. All rights reserved.</p>
+        <p class="footer-made">Crafted with precision in Bangladesh.</p>
+      </div>
+      <div class="footer-legal">
+        <a href="javascript:void(0)" style="cursor:default;opacity:0.5;">Privacy Policy</a>
+        <a href="terms_of_condition.html">Terms of Use</a>
+        <a href="javascript:void(0)" style="cursor:default;opacity:0.5;">Cookie Policy</a>
+        <a href="javascript:void(0)" style="cursor:default;opacity:0.5;">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Polyfill for Safari
+window.requestIdleCallback = window.requestIdleCallback || function(cb) { return setTimeout(cb, 1); };
+
+// ── CURSOR — GPU-accelerated, immediate (Priority 1) ──
+const isTouchDevice = window.matchMedia('(hover: none)').matches;
+if (!isTouchDevice) {
+  const cur=document.getElementById('cursor'),curR=document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0,ringStarted=false;
+  function animR(){rx+=(mx-rx)*.22;ry+=(my-ry)*.22;curR.style.transform=`translate3d(${rx-18}px,${ry-18}px,0)`;requestAnimationFrame(animR);}
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    cur.style.transform=`translate3d(${mx-3}px,${my-3}px,0)`;
+    if(!ringStarted){rx=mx;ry=my;curR.style.transform=`translate3d(${rx-18}px,${ry-18}px,0)`;cur.classList.add('visible');curR.classList.add('visible');ringStarted=true;requestAnimationFrame(animR);}
+  },{passive:true});
+  requestIdleCallback(()=>{
+    document.querySelectorAll('a,button,.product-card,.filter-item,.sort-option,.page-btn').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cur.classList.add('active');curR.classList.add('active');});
+      el.addEventListener('mouseleave',()=>{cur.classList.remove('active');curR.classList.remove('active');});
+    });
+  },{timeout:2000});
+}
+
+// ── NAVBAR SCROLL — throttled + passive ──
+const nav=document.getElementById('nav');
+let lastScrollY=0,ticking=false;
+window.addEventListener('scroll',()=>{
+  lastScrollY=window.scrollY;
+  if(!ticking){requestAnimationFrame(()=>{nav.classList.toggle('scrolled',lastScrollY>60);ticking=false;});ticking=true;}
+},{passive:true});
+
+// ── MOBILE MENU ──
+const mobToggle=document.querySelector('.mob-btn');
+function openMob(){document.getElementById('mob-menu').classList.add('open');document.body.style.overflow='hidden';if(mobToggle)mobToggle.setAttribute('aria-expanded','true');}
+function closeMob(){document.getElementById('mob-menu').classList.remove('open');document.body.style.overflow='';if(mobToggle)mobToggle.setAttribute('aria-expanded','false');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMob();closeQV();}});
+
+// ── DEFERRED — runs after page load ──
+window.addEventListener('load',()=>{
+  // Ticker
+  document.querySelector('.ticker')?.classList.add('ticker-ready');
+  // Scroll reveal
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+  },{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+  });
+},{once:true});
+
+// ── SORT DROPDOWN ──
+function toggleSort(){
+  const btn=document.getElementById('sort-btn'),dd=document.getElementById('sort-dropdown');
+  const open=dd.classList.toggle('open');
+  btn.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',open);
+}
+function setSort(el,label){
+  document.getElementById('sort-label').textContent=label;
+  document.querySelectorAll('.sort-option').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('sort-dropdown').classList.remove('open');
+  document.getElementById('sort-btn').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.sort-wrap')){
+    document.getElementById('sort-dropdown')?.classList.remove('open');
+    document.getElementById('sort-btn')?.classList.remove('open');
+  }
+});
+
+// ── VIEW TOGGLE ──
+let currentView='grid3';
+function setView(btn,view){
+  document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentView=view;
+  const container=document.getElementById('products-container');
+  container.className='';
+  if(view==='grid3') container.className='products-grid-3';
+  else if(view==='grid2') container.className='products-grid-2';
+  else if(view==='list') container.className='products-grid-list';
+}
+
+// ── FILTER TOGGLES ──
+const activeFilters=new Set(['In Stock']);
+function toggleFilter(item,name){
+  const check=item.querySelector('.filter-check');
+  const isChecked=check.classList.toggle('checked');
+  if(isChecked) activeFilters.add(name);
+  else activeFilters.delete(name);
+  renderActiveTags();updateCount();
+}
+function renderActiveTags(){
+  const wrap=document.getElementById('active-filters');
+  const section=document.getElementById('active-filters-section');
+  wrap.innerHTML='';
+  if(activeFilters.size===0){section.style.display='none';return;}
+  section.style.display='block';
+  activeFilters.forEach(f=>{
+    const tag=document.createElement('span');
+    tag.className='active-filter-tag';
+    tag.innerHTML=`${f} <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    tag.onclick=()=>{
+      activeFilters.delete(f);
+      document.querySelectorAll('.filter-item').forEach(item=>{
+        if(item.querySelector('.filter-label').textContent.trim()===f) item.querySelector('.filter-check').classList.remove('checked');
+      });
+      renderActiveTags();updateCount();
+    };
+    wrap.appendChild(tag);
+  });
+}
+function clearAllFilters(){
+  activeFilters.clear();
+  document.querySelectorAll('.filter-check').forEach(c=>c.classList.remove('checked'));
+  renderActiveTags();
+  document.getElementById('result-count').textContent='24';
+  document.getElementById('result-count-hero').textContent='24';
+}
+function updateCount(){
+  const count=Math.max(0,24-Math.floor(activeFilters.size*1.5));
+  document.getElementById('result-count').textContent=count;
+  document.getElementById('result-count-hero').textContent=count;
+}
+
+// ── SIDEBAR COLLAPSE ──
+function toggleSection(titleEl){
+  const body=titleEl.nextElementSibling;
+  const isCollapsed=body.classList.toggle('collapsed');
+  titleEl.classList.toggle('collapsed',isCollapsed);
+  if(!isCollapsed){body.style.maxHeight=body.scrollHeight+'px';}
+  else{body.style.maxHeight=body.scrollHeight+'px';requestAnimationFrame(()=>{body.style.maxHeight='0px';});}
+}
+document.querySelectorAll('.sidebar-body:not(.collapsed)').forEach(b=>{b.style.maxHeight=b.scrollHeight+'px';});
+
+// ── PRICE SLIDER ──
+function updatePrice(val){
+  document.getElementById('price-val').textContent='৳'+parseInt(val).toLocaleString('en-IN');
+}
+
+// ── PAGINATION ──
+function setPage(btn){
+  document.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('products-container').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── WISHLIST ──
+function toggleWish(btn){btn.classList.toggle('active');}
+
+// ── QUICK VIEW ──
+function openQV(card){
+  const overlay=document.getElementById('qv-overlay');
+  document.getElementById('qv-name').textContent=card.dataset.name||'';
+  document.getElementById('qv-spec').textContent=card.dataset.spec||'';
+  document.getElementById('qv-desc').textContent=card.dataset.desc||'';
+  document.getElementById('qv-price').textContent='৳'+parseInt(card.dataset.price||0).toLocaleString();
+  const svg=card.querySelector('.product-visual svg');
+  const wrap=document.getElementById('qv-svg-wrap');
+  wrap.innerHTML='';
+  if(svg){const clone=svg.cloneNode(true);clone.setAttribute('width','220');wrap.appendChild(clone);}
+  overlay.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeQV(){document.getElementById('qv-overlay').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('qv-overlay').addEventListener('click',function(e){if(e.target===this)closeQV();});
+
+// Init
+renderActiveTags();
+
+
+// Search overlay handlers
+function openSearch() {
+  const overlay = document.getElementById('search-overlay');
+  if(overlay) {
+    overlay.classList.add('open');
+    document.getElementById('search-query')?.focus();
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeSearch() {
+  const overlay = document.getElementById('search-overlay');
+  if(overlay) {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeSearch();
+    if(typeof closeMob === 'function') closeMob();
+  }
+});
+
+</script>
+</body>
+</html>
