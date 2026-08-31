@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Here — FK Digital</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <meta name="description" content="Start a website redesign conversation with FK Digital. Tell us what's not working — no commitment, no sales call.">
+    <meta property="og:title" content="Start Here — FK Digital">
+    <meta property="og:description" content="Tell us what's not working with your current website. We'll review it and get back within 48 hours.">
+    <meta property="og:type" content="website">
+    
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <meta property="og:image" content="images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="images/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "FK Digital",
+    "url": "https://fkdigital.co",
+    "logo": "https://fkdigital.co/favicon.svg",
+    "description": "Website redesign for brands that take their business seriously. Dhaka, Bangladesh.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dhaka",
+      "addressCountry": "BD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+    
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">FK<span>.</span> Digital</a>
+            <nav class="nav-links">
+                <a href="website-redesign.html" class="nav-link">Redesign</a>
+                <a href="work.html" class="nav-link">Work</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Start Here</a>
+            </nav>
+            <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-menu">
+        <a href="index.html" class="mobile-menu-link">Home</a>
+        <a href="website-redesign.html" class="mobile-menu-link">Website Redesign</a>
+        <a href="work.html" class="mobile-menu-link">Work</a>
+        <a href="about.html" class="mobile-menu-link">About</a>
+        <a href="contact.html" class="mobile-menu-link">Start Here</a>
+    </div>
+
+    <main id="main-content" tabindex="-1">
+        <section class="page-hero section text-center">
+            <div class="container container-sm">
+                <span class="overline">Start Here</span>
+                <h1>Tell us what's not working.</h1>
+                <p class="subtitle mt-16" style="margin-top:16px;">No commitment. No sales call. Describe what's wrong with your current website, and we'll tell you what we'd fix.</p>
+            </div>
+        </section>
+
+        <section class="section pt-0">
+            <div class="container">
+                <div class="diagnostic-form reveal" style="max-width:640px; margin:0 auto; background: rgba(243,236,228,0.03); padding: 40px; border-radius: 8px; border: 1px solid rgba(243,236,228,0.08);">
+                    <form action="#" method="POST" aria-label="Diagnostic Review Form">
+                        <div class="form-group">
+                            <label for="website-url" class="form-label">Website URL</label>
+                            <input type="url" id="website-url" class="form-input" name="url" placeholder="https://" required>
+                            <p class="form-error">Please enter a valid URL</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="brand-name" class="form-label">Brand / Business Name</label>
+                            <input type="text" id="brand-name" class="form-input" name="brand" placeholder="Your business name" required>
+                            <p class="form-error">Please enter your brand name</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="problem-desc" class="form-label">What's not working?</label>
+                            <textarea id="problem-desc" class="form-textarea" name="problem" placeholder="In one or two lines — what's the biggest problem with your current website?" required rows="5"></textarea>
+                            <p class="form-error">Please describe your main challenge</p>
+                        </div>
+                        <div class="form-group" style="margin-bottom:32px;">
+                            <label class="form-label" id="contact-tier-label" for="contact-tier-btn">Tier Interest (Optional)</label>
+                            <div class="custom-select" id="contact-tier-select">
+                                <input type="hidden" name="tier" id="contact-tier" value="">
+                                <button type="button" class="custom-select-trigger" id="contact-tier-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="contact-tier-label contact-tier-val">
+                                    <span class="custom-select-value" id="contact-tier-val">Not sure yet</span>
+                                    <svg class="custom-select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                                        <path d="M1.5 1.75L6 6.25L10.5 1.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <ul class="custom-select-options" role="listbox" aria-labelledby="contact-tier-label">
+                                    <li class="custom-select-option is-selected" role="option" id="contact-opt-unsure" data-value="" aria-selected="true">
+                                        <span class="option-label">Not sure yet</span>
+                                        <span class="option-check">✓</span>
+                                    </li>
+                                    <li class="custom-select-option" role="option" id="contact-opt-foundation" data-value="foundation" aria-selected="false">
+                                        <span class="option-label">Foundation ৳35,000</span>
+                                        <span class="option-check">✓</span>
+                                    </li>
+                                    <li class="custom-select-option" role="option" id="contact-opt-advanced" data-value="advanced" aria-selected="false">
+                                        <span class="option-label">Advanced ৳70,000</span>
+                                        <span class="option-check">✓</span>
+                                    </li>
+                                    <li class="custom-select-option" role="option" id="contact-opt-bespoke" data-value="bespoke" aria-selected="false">
+                                        <span class="option-label">Bespoke ৳300,000</span>
+                                        <span class="option-check">✓</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Send Review Request</button>
+                    </form>
+                    <div class="form-success">
+                        <div class="checkmark">✓</div>
+                        <h3 class="h3">Request received.</h3>
+                        <p class="body-sm" style="margin-top:12px">We'll review your site and get back to you within 48 hours.</p>
+                    </div>
+                </div>
+
+                <div class="contact-fallback text-center reveal" style="margin-top:80px;">
+                    <p>Prefer to reach out directly?</p>
+                    <p style="margin-top:16px; font-size:1.125rem;">
+                        <a href="mailto:hello@fkdigital.co" style="color:var(--text-main); text-decoration:none; border-bottom:1px solid rgba(243,236,228,0.3);">hello@fkdigital.co</a>
+                        &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+                        <a href="tel:+8801XXXXXXXXX" style="color:var(--text-main); text-decoration:none; border-bottom:1px solid rgba(243,236,228,0.3);">+880 1XXX-XXXXXX</a>
+                    </p>
+                    <p style="margin-top:12px; color:var(--text-muted, #a19d98);">Dhaka, Bangladesh</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="nav-brand" style="margin-bottom:16px;display:inline-block">FK<span>.</span> Digital</a>
+                    <p class="footer-brand-text">Website redesign for brands that take their business seriously. Dhaka, Bangladesh.</p>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Navigate</h4>
+                    <a href="website-redesign.html" class="footer-link">Website Redesign</a>
+                    <a href="work.html" class="footer-link">Work</a>
+                    <a href="about.html" class="footer-link">About</a>
+                    <a href="contact.html" class="footer-link">Start Here</a>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Contact</h4>
+                    <a href="mailto:hello@fkdigital.co" class="footer-link">hello@fkdigital.co</a>
+                    <a href="tel:+8801XXXXXXXXX" class="footer-link">+880 1XXX-XXXXXX</a>
+                    <p class="footer-link" style="color:var(--text-muted)">Dhaka, Bangladesh</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; <span class="current-year">2026</span> FK Digital</span>
+                <span>Designed & built by FK Digital</span>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/interactions.js"></script>
+</body>
+</html>
