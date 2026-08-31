@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Verlane BD — Your Wrist Deserves the Finest</title>
+
+<!-- Font loading — reduced to minimum used weights -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET & BASE ─── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{background:#080808;color:#c4bfb0;font-family:'Outfit',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:#050505;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c9a84c,#8a6820);}
+::selection{background:rgba(201,168,76,.18);color:#e8d5a0;}
+
+/* ─── CSS VARIABLES ─── */
+:root{
+  --gold:#c9a84c;
+  --gold2:#a8832a;
+  --gold3:#e8d5a0;
+  --gold4:#f5ead0;
+  --ink:#080808;
+  --ink2:#111111;
+  --ink3:#1a1a1a;
+  --ink4:#242424;
+  --ink5:#2e2e2e;
+  --stone:#8a8070;
+  --mist:#c4bfb0;
+  --cream:#f0ece0;
+  --white:#faf9f6;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+  /* Unified animation easings */
+  --ease-luxury:cubic-bezier(.16,1,.3,1);
+  --ease-smooth:cubic-bezier(.25,.46,.45,.94);
+}
+
+/* ─── PERFORMANCE: GPU-only properties ─── */
+/* Cursor uses transform (compositor-only) — NOT left/top (layout-triggering) */
+.cursor,.cursor-ring{will-change:transform;backface-visibility:hidden;}
+
+/* ─── CURSOR ─── */
+.cursor{
+  position:fixed;top:0;left:0;width:6px;height:6px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  opacity:0; /* hidden until first mouse move */
+  transition:width .3s,height .3s,opacity .3s;
+}
+.cursor-ring{
+  position:fixed;top:0;left:0;width:36px;height:36px;
+  border:1px solid rgba(201,168,76,.35);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  opacity:0; /* hidden until first mouse move */
+  transition:opacity .3s;
+}
+.cursor.visible,.cursor-ring.visible{opacity:1;}
+.cursor.active{width:10px;height:10px;}
+.cursor-ring.active{width:50px;height:50px;border-color:rgba(201,168,76,.6);}
+
+/* Hide cursor elements on touch devices */
+@media(hover:none){.cursor,.cursor-ring{display:none;}}
+
+/* ─── MOBILE HERO WATCH ─── */
+/* Hidden on desktop, shown on mobile below hero text */
+.hero-watch-mobile{
+  display:none;
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  padding:2.5rem 0 1rem;
+  position:relative;
+}
+.hero-watch-mobile::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* ─── NAVBAR ─── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:2rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  /* Use transform for scrolled state (no repaint) */
+  transition:padding .6s var(--ease-luxury),background .6s,border-color .6s;
+}
+#nav.scrolled{
+  padding:1.1rem 4rem;
+  background:rgba(8,8,8,.92);
+  /* Reduced blur — was 30px, heavy on mobile */
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,.1);
+}
+.nav-logo{display:flex;flex-direction:column;text-decoration:none;gap:.05rem;}
+.nav-logo-main{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:.25em;color:var(--gold3);line-height:1;}
+.nav-logo-sub{font-family:var(--sans);font-size:.5rem;font-weight:300;letter-spacing:.6em;color:var(--stone);text-transform:uppercase;}
+
+.nav-links{display:flex;align-items:center;gap:3rem;}
+.nav-link{
+  font-family:var(--sans);font-size:.65rem;font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(196,191,176,.55);text-decoration:none;
+  position:relative;transition:color .3s;
+}
+.nav-link::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:100%;
+  height:.5px;background:var(--gold);
+  transition:right .4s var(--ease-luxury);
+}
+.nav-link:hover{color:var(--gold3);}
+.nav-link:hover::after{right:0;}
+
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-icon{
+  background:none;border:none;cursor:pointer;
+  color:rgba(196,191,176,.5);transition:color .3s;
+  padding:.25rem;display:flex;align-items:center;justify-content:center;
+}
+.nav-icon:hover{color:var(--gold);}
+.cart-count{
+  width:16px;height:16px;background:var(--gold);border-radius:50%;
+  font-size:.5rem;font-weight:600;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+  position:absolute;top:-6px;right:-6px;
+}
+.nav-cta{
+  font-family:var(--sans);font-size:.6rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);
+  padding:.65rem 1.6rem;border:none;cursor:pointer;
+  transition:background .3s,transform .3s,box-shadow .3s;
+  text-decoration:none;display:inline-block;
+}
+.nav-cta:hover{background:var(--gold3);transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,168,76,.22);}
+
+/* ─── HERO ─── */
+#hero{height:100vh;min-height:600px;position:relative;overflow:hidden;background:var(--ink);}
+.hero-bg{position:absolute;inset:0;}
+
+/* Reduced opacity on grid — was causing rendering cost */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.025) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 30%,rgba(8,8,8,.8) 100%);}
+.hero-bottom{position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(to bottom,transparent,var(--ink));}
+
+/* Hero watch scene */
+.hero-scene{position:absolute;right:0;top:0;bottom:0;width:58%;display:flex;align-items:center;justify-content:center;}
+.watch-scene-wrap{position:relative;width:min(520px,50vw);height:min(520px,50vw);}
+
+/* Orbit rings — contain:strict prevents layout thrash */
+.orbit{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,.08);contain:strict;}
+.orbit-1{inset:-30px;animation:spin 40s linear infinite;animation-play-state:paused;}
+.orbit-2{inset:20px;animation:spin 25s linear infinite reverse;animation-play-state:paused;}
+.orbit-3{inset:60px;border-color:rgba(201,168,76,.05);}
+/* Orbits unpause after page load via JS */
+.orbits-ready .orbit-1,.orbits-ready .orbit-2{animation-play-state:running;}
+/* Reduced orbit dot complexity — removed box-shadow for perf */
+.orbit-dot{position:absolute;width:4px;height:4px;background:var(--gold);border-radius:50%;top:50%;left:0;transform-origin:50% 260px;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* Central watch */
+.watch-body{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:65%;height:auto;}
+
+/* Gold rules */
+.gold-hr{width:3rem;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.gold-hr-lg{width:100%;max-width:5rem;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+
+/* Hero text */
+.hero-text{position:absolute;left:0;top:0;bottom:0;width:48%;display:flex;flex-direction:column;justify-content:center;padding:0 4rem;}
+.hero-label{
+  font-family:var(--sans);font-size:.6rem;font-weight:400;
+  letter-spacing:.35em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:1rem;margin-bottom:2rem;
+  opacity:0;animation:fadeUp .9s .3s var(--ease-luxury) forwards;
+}
+.hero-h1{
+  font-family:var(--serif);font-size:clamp(2.8rem,5vw,5.5rem);
+  font-weight:300;line-height:1;letter-spacing:.02em;color:var(--white);
+  margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp 1s .5s var(--ease-luxury) forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--gold3);}
+.hero-h1 strong{font-weight:600;display:block;font-style:normal;color:var(--white);}
+.hero-desc{
+  font-family:var(--sans);font-size:.85rem;font-weight:300;
+  line-height:1.9;color:var(--stone);max-width:380px;
+  margin-bottom:2.5rem;letter-spacing:.02em;
+  opacity:0;animation:fadeUp 1s .7s var(--ease-luxury) forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:1.5rem;
+  opacity:0;animation:fadeUp 1s .9s var(--ease-luxury) forwards;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Buttons */
+.btn-gold{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-family:var(--sans);font-size:.65rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);
+  padding:1.1rem 2.5rem;border:none;cursor:pointer;
+  position:relative;overflow:hidden;text-decoration:none;
+  transition:transform .4s var(--ease-luxury),box-shadow .4s;
+}
+.btn-gold::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold3);
+  transform:translateX(-101%);
+  transition:transform .4s var(--ease-luxury);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,168,76,.28);}
+.btn-gold:hover::before{transform:translateX(0);}
+.btn-gold span{position:relative;z-index:1;}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-family:var(--sans);font-size:.65rem;font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--stone);background:transparent;
+  padding:1.1rem 0;border:none;cursor:pointer;
+  border-bottom:1px solid rgba(138,128,112,.25);
+  text-decoration:none;transition:color .3s,border-color .3s;
+}
+.btn-ghost:hover{color:var(--gold3);border-bottom-color:rgba(201,168,76,.5);}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:4rem;
+  display:flex;align-items:center;gap:1.2rem;
+  opacity:0;animation:fadeUp 1s 1.5s forwards;
+}
+.scroll-line{width:2.5rem;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+.scroll-text{font-family:var(--sans);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);}
+
+/* ─── TICKER ─── */
+.ticker{
+  background:transparent;
+  border-top:1px solid rgba(201,168,76,.12);
+  border-bottom:1px solid rgba(201,168,76,.12);
+  padding:.8rem 0;overflow:hidden;position:relative;
+}
+.ticker::before,.ticker::after{
+  content:'';position:absolute;top:0;bottom:0;width:5rem;z-index:2;pointer-events:none;
+}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--ink),transparent);}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--ink),transparent);}
+/* Ticker uses translateX animation — contain layout for perf */
+.ticker-track{display:flex;animation:ticker-anim 40s linear infinite;animation-play-state:paused;width:max-content;contain:layout style;}
+/* Ticker unpauses after page load */
+.ticker-ready .ticker-track{animation-play-state:running;}
+.ticker-item{display:flex;align-items:center;gap:3rem;padding:0 3rem;white-space:nowrap;}
+.ticker-word{font-family:var(--sans);font-size:.6rem;font-weight:400;letter-spacing:.25em;text-transform:uppercase;color:var(--stone);}
+.ticker-dot{width:3px;height:3px;background:var(--gold);border-radius:50%;flex-shrink:0;opacity:.6;}
+@keyframes ticker-anim{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ─── SECTIONS ─── */
+.section-pad{padding:8rem 4rem;}
+.section-pad-sm{padding:5rem 4rem;}
+.max-w{max-width:1400px;margin:0 auto;}
+/* Skip rendering of offscreen sections until scrolled to */
+.section-pad,.section-pad-sm,.trust-grid{content-visibility:auto;contain-intrinsic-size:auto 600px;}
+
+.section-eyebrow{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;}
+.eyebrow-line{width:2.5rem;height:1px;background:var(--gold);flex-shrink:0;}
+.eyebrow-text{font-family:var(--sans);font-size:.58rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
+.section-title{font-family:var(--serif);font-size:clamp(2.2rem,4vw,4rem);font-weight:300;color:var(--white);line-height:1.1;letter-spacing:.02em;}
+.section-title em{font-style:italic;color:var(--gold3);}
+.section-body{font-family:var(--sans);font-size:.875rem;font-weight:300;line-height:1.9;color:var(--stone);letter-spacing:.02em;}
+
+/* ─── PRODUCTS ─── */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,.06);}
+.product-card{background:var(--ink2);position:relative;overflow:hidden;cursor:pointer;}
+.product-card-inner{padding:3rem 2.5rem 2.5rem;display:flex;flex-direction:column;height:100%;}
+
+.product-visual{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  margin-bottom:2rem;position:relative;min-height:240px;
+}
+.product-visual::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:60%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.15),transparent);
+}
+/* Card hover — use opacity/transform only (no repaint) */
+.product-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.04),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.product-card:hover::before{opacity:1;}
+.product-visual svg{transition:transform .6s var(--ease-luxury);}
+.product-card:hover .product-visual svg{transform:scale(1.04) translateY(-4px);}
+
+/* Badge */
+.product-badge{
+  position:absolute;top:0;left:0;
+  font-family:var(--sans);font-size:.52rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);padding:.3rem .9rem;
+}
+/* Product info */
+.product-name{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--white);letter-spacing:.03em;margin-bottom:.3rem;transition:color .3s;}
+.product-card:hover .product-name{color:var(--gold3);}
+.product-spec{font-family:var(--sans);font-size:.65rem;font-weight:300;letter-spacing:.1em;color:var(--stone);margin-bottom:1.5rem;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,168,76,.08);padding-top:1.25rem;}
+.product-price-label{font-family:var(--sans);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(138,128,112,.5);margin-bottom:.2rem;}
+.product-price{font-family:var(--serif);font-size:1.5rem;font-weight:400;color:var(--gold);}
+.add-btn{
+  width:40px;height:40px;border:1px solid rgba(201,168,76,.2);
+  background:transparent;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .3s,border-color .3s;flex-shrink:0;
+}
+.add-btn:hover{background:var(--gold);border-color:var(--gold);}
+.add-btn:hover svg{stroke:#080808;}
+.add-btn svg{transition:stroke .3s;}
+
+/* ─── PROMO BANNER ─── */
+.promo-banner{position:relative;overflow:hidden;background:var(--ink2);border:1px solid rgba(201,168,76,.1);}
+.promo-noise{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(201,168,76,.04) 0%,transparent 70%);}
+.promo-accent{position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,var(--gold),transparent);}
+.promo-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4rem;padding:4rem 5rem;}
+.promo-offer{font-family:var(--serif);font-size:clamp(2.5rem,5vw,5rem);font-weight:300;color:var(--gold3);line-height:1.05;margin-bottom:.75rem;}
+.promo-offer em{font-style:italic;font-weight:300;}
+.promo-desc{font-family:var(--sans);font-size:.82rem;font-weight:300;color:var(--stone);line-height:1.8;max-width:440px;}
+.countdown-box{text-align:center;}
+.countdown-label{font-family:var(--sans);font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:var(--stone);margin-bottom:.75rem;}
+.countdown-digits{font-family:var(--serif);font-size:3.5rem;font-weight:300;color:var(--gold);letter-spacing:.08em;line-height:1;}
+.countdown-units{display:flex;gap:2.5rem;justify-content:center;margin-top:.4rem;}
+.countdown-unit{font-family:var(--sans);font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(138,128,112,.4);}
+
+/* ─── TRUST ─── */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(201,168,76,.08);}
+.trust-cell{padding:3rem 2.5rem;border-right:1px solid rgba(201,168,76,.08);display:flex;flex-direction:column;gap:1.25rem;}
+.trust-cell:last-child{border-right:none;}
+.trust-icon-wrap{width:50px;height:50px;border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;position:relative;}
+.trust-icon-wrap::before{content:'';position:absolute;inset:5px;border:1px solid rgba(201,168,76,.08);}
+.trust-title{font-family:var(--serif);font-size:1.1rem;font-weight:500;color:var(--white);letter-spacing:.04em;}
+.trust-desc{font-family:var(--sans);font-size:.72rem;font-weight:300;color:var(--stone);line-height:1.8;}
+
+/* ─── FOLLOW SOCIAL BUTTONS ─── */
+.follow-social-btn{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-family:var(--sans);font-size:.62rem;font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--stone);text-decoration:none;
+  padding:.9rem 2rem;
+  border:1px solid rgba(201,168,76,.15);
+  transition:color .3s,border-color .3s,background .3s;
+}
+.follow-social-btn:hover{
+  color:var(--gold);border-color:rgba(201,168,76,.4);
+  background:rgba(201,168,76,.04);
+}
+.follow-social-btn svg{flex-shrink:0;}
+
+/* ─── NEWSLETTER ─── */
+.newsletter-section{background:var(--ink2);border-top:1px solid rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.08);}
+.newsletter-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6rem;padding:5rem 4rem;}
+.newsletter-form{display:flex;gap:0;}
+.newsletter-input{
+  flex:1;background:rgba(255,255,255,.03);
+  border:1px solid rgba(201,168,76,.15);border-right:none;
+  padding:.9rem 1.5rem;
+  font-family:var(--sans);font-size:.8rem;font-weight:300;color:var(--white);
+  outline:none;letter-spacing:.04em;transition:border-color .3s;
+  /* Prevent mobile zoom on input focus */
+  font-size:max(.8rem,16px);
+}
+.newsletter-input::placeholder{color:rgba(138,128,112,.4);}
+.newsletter-input:focus{border-color:rgba(201,168,76,.4);}
+.newsletter-submit{
+  font-family:var(--sans);font-size:.6rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);
+  border:none;padding:.9rem 2rem;cursor:pointer;
+  transition:background .3s;white-space:nowrap;
+}
+.newsletter-submit:hover{background:var(--gold3);}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease-luxury),transform .8s var(--ease-luxury);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}
+
+/* ─── MOBILE MENU ─── */
+.mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--stone);padding:.25rem;}
+.mob-menu{
+  display:none;position:fixed;inset:0;
+  background:rgba(8,8,8,.98);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.mob-menu.open{display:flex;}
+.mob-menu .nav-link{font-size:1.4rem;letter-spacing:.1em;color:var(--mist);}
+
+/* ─── FILTER BUTTONS ─── */
+.filt-btn{
+  font-family:var(--sans);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.45rem 1.1rem;cursor:pointer;font-weight:400;
+  transition:background .25s,color .25s,border-color .25s;
+}
+
+/* ─── LUXURY FOOTER — REBUILT ─── */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(201,168,76,.08);
+  position:relative;overflow:hidden;
+}
+/* Subtle atmosphere gradient */
+footer::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:600px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.2),transparent);
+}
+
+/* Footer main columns */
+.footer-main{
+  padding:5rem 4rem 3.5rem;
+  max-width:1400px;margin:0 auto;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2.5fr 1fr 1fr;
+  gap:4rem;
+  padding-bottom:4rem;
+  border-bottom:1px solid rgba(201,168,76,.06);
+}
+
+/* Brand column */
+.footer-brand{}
+.footer-logo{
+  font-family:var(--serif);font-size:1.9rem;font-weight:300;
+  color:var(--gold3);letter-spacing:.2em;margin-bottom:.3rem;
+  line-height:1;
+}
+.footer-logo-sub{
+  font-family:var(--sans);font-size:.48rem;font-weight:300;
+  letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(138,128,112,.4);margin-bottom:1.75rem;
+}
+.footer-desc{
+  font-family:var(--sans);font-size:.74rem;font-weight:300;
+  line-height:1.9;color:rgba(138,128,112,.55);
+  max-width:260px;margin-bottom:2.25rem;
+}
+.footer-divider{
+  width:3rem;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin-bottom:2.25rem;
+}
+.footer-contact-row{margin-bottom:.75rem;}
+.footer-contact-label{
+  font-family:var(--sans);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(138,128,112,.3);
+  margin-bottom:.3rem;
+}
+.footer-contact-val{
+  font-family:var(--serif);font-size:.95rem;
+  color:var(--gold);text-decoration:none;letter-spacing:.04em;
+  transition:color .3s;
+}
+.footer-contact-val:hover{color:var(--gold3);}
+.footer-socials{display:flex;gap:.65rem;margin-top:2rem;}
+.footer-social{
+  width:34px;height:34px;
+  border:1px solid rgba(201,168,76,.1);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:border-color .3s,color .3s,background .3s;
+  text-decoration:none;color:var(--stone);
+}
+.footer-social:hover{border-color:rgba(201,168,76,.4);color:var(--gold);background:rgba(201,168,76,.04);}
+
+/* Nav columns */
+.footer-col-title{
+  font-family:var(--serif);font-size:.85rem;font-weight:500;
+  color:var(--mist);letter-spacing:.1em;
+  margin-bottom:1.75rem;padding-bottom:.75rem;
+  border-bottom:1px solid rgba(201,168,76,.07);
+}
+.footer-link{
+  display:block;font-family:var(--sans);font-size:.7rem;font-weight:300;
+  letter-spacing:.05em;color:rgba(138,128,112,.5);
+  text-decoration:none;margin-bottom:.85rem;
+  transition:color .25s,letter-spacing .25s;
+}
+.footer-link:hover{color:var(--gold);letter-spacing:.08em;}
+
+/* Footer bottom bar */
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1.25rem;
+  padding-top:2.5rem;
+}
+.footer-bottom-left{display:flex;align-items:center;gap:2rem;}
+.footer-copy{
+  font-family:var(--sans);font-size:.58rem;
+  letter-spacing:.08em;color:rgba(138,128,112,.28);
+}
+.footer-made{
+  font-family:var(--sans);font-size:.58rem;
+  letter-spacing:.06em;color:rgba(138,128,112,.18);
+}
+.footer-legal{display:flex;gap:2rem;flex-wrap:wrap;}
+.footer-legal a{
+  font-family:var(--sans);font-size:.58rem;
+  letter-spacing:.08em;color:rgba(138,128,112,.28);
+  text-decoration:none;transition:color .25s;
+}
+.footer-legal a:hover{color:var(--gold);}
+
+/* Footer decorative bottom rule */
+.footer-rule{
+  height:3px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.12),rgba(201,168,76,.28),rgba(201,168,76,.12),transparent);
+  margin-bottom:0;
+}
+
+/* ─── RESPONSIVE ─── */
+
+/* Tablet landscape */
+@media(max-width:1200px){
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:3rem;}
+}
+
+/* Tablet portrait / small laptop */
+@media(max-width:1100px){
+  .promo-inner{grid-template-columns:1fr;gap:2.5rem;}
+}
+
+/* ─── MOBILE — 768px and below ─── */
+@media(max-width:768px){
+
+  /* ── NAVBAR ── */
+  #nav{padding:1rem 1.25rem;padding-top:max(1rem,env(safe-area-inset-top));}
+  #nav.scrolled{padding:.75rem 1.25rem;padding-top:max(.75rem,env(safe-area-inset-top));}
+  .nav-links,.nav-cta{display:none;}
+  .mob-btn{display:flex;}
+  /* Larger touch targets for mobile nav icons */
+  .nav-icon{padding:.5rem;min-width:44px;min-height:44px;}
+  .mob-btn{min-width:44px;min-height:44px;align-items:center;justify-content:center;}
+  .nav-logo-main{font-size:1.25rem;letter-spacing:.2em;}
+  .nav-logo-sub{font-size:.42rem;letter-spacing:.5em;}
+
+  /* ── MOBILE MENU — smooth entry ── */
+  .mob-menu{
+    opacity:0;pointer-events:none;
+    transition:opacity .35s ease;
+    display:flex; /* always flex, control via opacity */
+  }
+  .mob-menu.open{opacity:1;pointer-events:auto;}
+  .mob-menu .nav-link{
+    font-size:1.2rem;letter-spacing:.08em;
+    padding:.75rem 1.5rem; /* proper touch targets */
+    min-height:44px;display:flex;align-items:center;
+  }
+
+  /* ── HERO — column layout ── */
+  #hero{
+    height:auto;
+    min-height:100svh;min-height:100vh; /* svh fallback */
+    display:flex;flex-direction:column;
+    padding-bottom:2rem;
+  }
+  .hero-bg{position:absolute;} /* NOT fixed — fixed bleeds behind other sections */
+  .hero-text{
+    position:relative;top:auto;left:auto;bottom:auto;
+    width:100%;
+    padding:calc(4.5rem + env(safe-area-inset-top,0px)) 1.25rem 0;
+    flex-shrink:0;
+  }
+  .hero-scene{display:none;}
+  .hero-watch-mobile{display:flex;}
+  .hero-h1{
+    font-size:clamp(2.2rem,9vw,3.2rem);
+    line-height:1.05;
+    margin-bottom:1.25rem;
+  }
+  .hero-label{
+    margin-left:0;margin-bottom:1.5rem;
+    font-size:.55rem;letter-spacing:.3em;
+  }
+  .hero-desc{
+    font-size:.82rem;line-height:1.8;
+    max-width:none;margin-bottom:2rem;
+  }
+  .hero-actions{
+    flex-direction:column;align-items:stretch;
+    gap:1rem;width:100%;
+  }
+  .hero-actions .btn-gold{
+    justify-content:center;
+    padding:1rem 2rem;font-size:.7rem;
+    width:100%;
+  }
+  .hero-actions .btn-ghost{
+    justify-content:center;padding:.8rem 0;
+    font-size:.7rem;
+  }
+  .scroll-hint{
+    position:relative;left:auto;bottom:auto;
+    margin:1.5rem 1.25rem 0;
+    opacity:1;animation:none;
+  }
+  /* Mobile watch sizing */
+  .hero-watch-mobile{padding:1.5rem 0 .5rem;}
+  .hero-watch-mobile svg{width:180px;}
+
+  /* ── TICKER ── */
+  .ticker{padding:.6rem 0;}
+  .ticker::before,.ticker::after{width:2rem;}
+  .ticker-item{gap:1.5rem;padding:0 1.5rem;}
+  .ticker-word{font-size:.52rem;letter-spacing:.18em;}
+
+  /* ── SECTIONS — mobile spacing ── */
+  .section-pad{padding:3.5rem 1.25rem;}
+  .section-pad-sm{padding:2.5rem 1.25rem;}
+  .section-title{font-size:clamp(1.8rem,7vw,2.5rem);}
+  .section-eyebrow{margin-bottom:1rem;gap:1rem;}
+  .eyebrow-line{width:1.5rem;}
+  .eyebrow-text{font-size:.52rem;letter-spacing:.25em;}
+  .section-body{font-size:.82rem;line-height:1.8;}
+
+  /* ── SHOP SECTION — stack header on mobile ── */
+  .shop-header{
+    grid-template-columns:1fr !important;
+    gap:1.25rem !important;
+    margin-bottom:2.5rem !important;
+  }
+  .shop-header > div:last-child{
+    text-align:left !important;
+    padding-bottom:0 !important;
+  }
+  .shop-header .filt-btn-wrap{justify-content:flex-start !important;}
+
+  /* ── PRODUCTS — single column, tighter padding ── */
+  .products-grid{grid-template-columns:1fr;gap:1px;}
+  .product-card-inner{padding:2rem 1.25rem 1.75rem;}
+  .product-visual{min-height:200px;margin-bottom:1.5rem;}
+  .product-visual svg{width:160px !important;max-width:80%;height:auto;}
+  .product-name{font-size:1.15rem;}
+  .product-spec{font-size:.62rem;margin-bottom:1rem;}
+  .product-price{font-size:1.35rem;}
+  .product-badge{font-size:.5rem;padding:.25rem .7rem;}
+  /* Larger add-to-cart touch target */
+  .add-btn{width:46px;height:46px;}
+
+  /* ── PROMO BANNER ── */
+  .promo-inner{
+    padding:2rem 1.25rem;
+    grid-template-columns:1fr;gap:2rem;
+  }
+  .promo-offer{font-size:clamp(2rem,8vw,3rem);margin-bottom:.5rem;}
+  .promo-desc{font-size:.78rem;line-height:1.75;}
+  .countdown-digits{font-size:2.5rem;letter-spacing:.06em;}
+  .countdown-label{font-size:.5rem;letter-spacing:.22em;}
+  .countdown-units{gap:1.5rem;}
+  .countdown-unit{font-size:.44rem;}
+
+  /* ── TRUST ── */
+  .trust-grid{grid-template-columns:1fr;}
+  .trust-cell{
+    border-right:none;
+    border-bottom:1px solid rgba(201,168,76,.06);
+    padding:2rem 1.25rem;
+    flex-direction:row;align-items:flex-start;gap:1.25rem;
+  }
+  .trust-cell:last-child{border-bottom:none;}
+  .trust-icon-wrap{flex-shrink:0;width:44px;height:44px;}
+  .trust-title{font-size:1rem;margin-bottom:.35rem;}
+  .trust-desc{font-size:.72rem;}
+
+  /* ── FOLLOW SOCIAL ── */
+  .follow-social-btn{padding:.8rem 1.5rem;font-size:.58rem;}
+
+  /* ── FOOTER ── */
+  .footer-main{padding:3rem 1.25rem 2rem;}
+  .footer-grid{
+    grid-template-columns:1fr 1fr;gap:2rem;
+    padding-bottom:2.5rem;
+  }
+  .footer-brand{grid-column:1/-1;}
+  .footer-logo{font-size:1.5rem;letter-spacing:.15em;}
+  .footer-desc{max-width:none;font-size:.72rem;}
+  .footer-col-title{font-size:.8rem;margin-bottom:1.25rem;}
+  .footer-link{font-size:.68rem;margin-bottom:.7rem;padding:.15rem 0;}
+  /* Larger social touch targets */
+  .footer-social{width:40px;height:40px;}
+
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:.75rem;}
+  .footer-bottom-left{flex-direction:column;align-items:flex-start;gap:.3rem;}
+  .footer-legal{gap:1.25rem;}
+  .footer-legal a{font-size:.55rem;}
+  .footer-copy,.footer-made{font-size:.55rem;}
+
+  /* Safe area bottom padding */
+  footer{padding-bottom:env(safe-area-inset-bottom,0);}
+}
+
+/* ─── SMALL MOBILE — 480px and below ─── */
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr;}
+  .promo-inner{padding:1.75rem 1rem;}
+  .section-pad{padding:3rem 1rem;}
+  .section-pad-sm{padding:2rem 1rem;}
+  .hero-text{padding-left:1rem;padding-right:1rem;}
+  .hero-h1{font-size:clamp(2rem,8.5vw,2.8rem);}
+  .hero-desc{font-size:.78rem;}
+  .footer-main{padding:2.5rem 1rem 1.5rem;}
+  .product-card-inner{padding:1.5rem 1rem 1.5rem;}
+  .trust-cell{padding:1.5rem 1rem;}
+}
+
+/* ─── EXTRA SMALL — 360px and below (SE, small Android) ─── */
+@media(max-width:360px){
+  .hero-h1{font-size:2rem;}
+  .hero-watch-mobile svg{width:150px;}
+  .product-visual svg{width:140px !important;}
+  .nav-logo-main{font-size:1.1rem;letter-spacing:.15em;}
+  .countdown-digits{font-size:2rem;}
+  .promo-offer{font-size:1.8rem;}
+}
+
+/* ─── REDUCED MOTION SUPPORT ─── */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  .orbit{animation:none;}
+  .ticker-track{animation:none;}
+}
+
+/* ─── CANONICAL FOOTER STYLES ─── */
+footer{background:var(--ink, #0c0b08);border-top:1px solid rgba(201,168,76,.15);position:relative;margin-top:clamp(4rem, 8vw, 7rem);}
+.footer-gold-bar{height:2px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.15),rgba(201,168,76,.4),rgba(201,168,76,.15),transparent);}
+.footer-inner{max-width:1400px;margin:0 auto;padding:clamp(3.5rem,6vw,5rem) clamp(1.25rem,4vw,4rem) 3rem;}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:clamp(2.5rem,4vw,4.5rem);padding-bottom:3.5rem;border-bottom:1px solid rgba(201,168,76,.08);}
+.footer-logo-main{font-family:var(--serif, 'Cormorant Garamond', serif);font-size:1.8rem;font-weight:400;color:var(--gold3, #e8d5a0);letter-spacing:.2em;line-height:1;}
+.footer-logo-sub{font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:var(--stone, #8a8070);margin-top:.4rem;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-divider{width:2rem;height:1px;background:rgba(201,168,76,.2);margin:1.25rem 0;}
+.footer-desc{font-size:.78rem;color:rgba(138,128,112,.6);line-height:1.8;max-width:320px;margin-bottom:1.5rem;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-contact-row{margin-bottom:.75rem;}
+.footer-contact-label{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(138,128,112,.4);margin-bottom:.2rem;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-contact-val{font-family:var(--serif, 'Cormorant Garamond', serif);font-size:.95rem;color:var(--gold3, #e8d5a0);text-decoration:none;}
+.footer-socials{display:flex;gap:.75rem;margin-top:1.5rem;}
+.footer-social{width:32px;height:32px;border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;color:var(--stone, #8a8070);transition:all .3s;text-decoration:none;}
+.footer-social:hover{border-color:var(--gold, #c9a84c);color:var(--gold3, #e8d5a0);background:rgba(201,168,76,0.06);}
+.footer-col-title{font-family:var(--serif, 'Cormorant Garamond', serif);font-size:1rem;color:var(--white, #faf9f6);letter-spacing:.08em;margin-bottom:1.5rem;padding-bottom:.5rem;border-bottom:1px solid rgba(201,168,76,.08);}
+.footer-link{display:block;font-size:.76rem;color:rgba(138,128,112,.6);text-decoration:none;margin-bottom:.85rem;transition:color .3s;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-link:hover{color:var(--gold3, #e8d5a0);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:2.5rem;}
+.footer-bottom-left{display:flex;flex-direction:column;gap:.25rem;}
+.footer-copy{font-size:.65rem;color:rgba(138,128,112,.4);font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-made{font-size:.62rem;color:rgba(138,128,112,.25);letter-spacing:.05em;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-legal{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.footer-legal a{font-size:.65rem;color:rgba(138,128,112,.4);text-decoration:none;transition:color .3s;font-family:var(--sans, 'Outfit', sans-serif);}
+.footer-legal a:hover{color:var(--gold3, #e8d5a0);}
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr;gap:2.5rem;}
+}
+
+
+/* ─── SEARCH OVERLAY STYLES ─── */
+.search-overlay{position:fixed;inset:0;background:rgba(12,11,8,.96);backdrop-filter:blur(24px);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6rem 2rem 2rem;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;}
+.search-overlay.open{opacity:1;visibility:visible;}
+.search-modal{width:100%;max-width:680px;position:relative;}
+.search-input-wrap{position:relative;border-bottom:1px solid var(--gold, #c9a84c);padding-bottom:1rem;margin-bottom:2rem;}
+.search-input{width:100%;background:none;border:none;outline:none;font-family:var(--serif, 'Cormorant Garamond', serif);font-size:clamp(1.5rem,3vw,2.2rem);color:var(--white, #faf9f6);letter-spacing:.02em;}
+.search-input::placeholder{color:rgba(138,128,112,.4);font-style:italic;}
+.search-close{position:absolute;right:0;top:-3.5rem;background:none;border:none;color:var(--stone, #8a8070);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:.5rem;font-family:var(--sans, 'Outfit', sans-serif);}
+.search-close:hover{color:var(--gold3, #e8d5a0);}
+.search-suggestions{display:flex;flex-direction:column;gap:.75rem;}
+.search-tag-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:.5rem;}
+.search-tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .9rem;border:1px solid rgba(201,168,76,.15);color:var(--stone, #8a8070);text-decoration:none;transition:all .3s;font-family:var(--sans, 'Outfit', sans-serif);}
+.search-tag:hover{border-color:var(--gold, #c9a84c);color:var(--gold3, #e8d5a0);background:rgba(201,168,76,0.06);}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════ SEARCH OVERLAY ═══════ -->
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search Timepieces">
+  <div class="search-modal">
+    <button class="search-close" onclick="closeSearch()" aria-label="Close Search">Close <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="search-input-wrap">
+      <input type="text" class="search-input" id="search-query" placeholder="Search curated timepieces..." autofocus>
+    </div>
+    <div class="search-suggestions">
+      <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone, #8a8070);font-family:var(--sans, 'Outfit', sans-serif);">Popular Collections</div>
+      <div class="search-tag-row">
+        <a href="wristlab-shop-v2__fina_.html" class="search-tag">Chrono Noir Grand</a>
+        <a href="wristlab-shop-v2__fina_.html" class="search-tag">Aurum Dress Classic</a>
+        <a href="wristlab-shop-v2__fina_.html" class="search-tag">Veloce Sport</a>
+        <a href="wristlab-shop-v2__fina_.html" class="search-tag">Swiss Automatic</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom cursor (desktop only) -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<!-- ═══════ MOBILE MENU ═══════ -->
+<div class="mob-menu" id="mob-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <a href="wristlab_homepage-optimized-v5__final_.html" class="nav-link" onclick="closeMob()">Home</a>
+  <a href="wristlab-shop-v2__fina_.html" class="nav-link" onclick="closeMob()">Shop</a>
+  <a href="wristlab-about-v2__final_.html" class="nav-link" onclick="closeMob()">About</a>
+  <a href="wristlab-contact-v2__final_.html" class="nav-link" onclick="closeMob()">Contact</a>
+  <button onclick="closeMob()" aria-label="Close menu" style="background:none;border:none;cursor:pointer;margin-top:2rem;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(138,128,112,.6)" stroke-width="1.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a href="wristlab_homepage-optimized-v5__final_.html" class="nav-logo" aria-label="Verlane BD — Home">
+    <span class="nav-logo-main">VERLANE</span>
+    <span class="nav-logo-sub">Bangladesh</span>
+  </a>
+  <div class="nav-links" role="menubar">
+    <a href="wristlab_homepage-optimized-v5__final_.html" class="nav-link" role="menuitem">Home</a>
+    <a href="wristlab-shop-v2__fina_.html" class="nav-link" role="menuitem">Shop</a>
+    <a href="wristlab-about-v2__final_.html" class="nav-link" role="menuitem">About</a>
+    <a href="wristlab-contact-v2__final_.html" class="nav-link" role="menuitem">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon" onclick="openSearch()" aria-label="Search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <a href="wristlab-checkout-v2__final_.html" class="nav-icon" aria-label="Cart — 2 items" style="position:relative; text-decoration:none;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-count" aria-label="2 items">2</span>
+    </a>
+    <a href="wristlab-shop-v2__fina_.html" class="nav-cta">Shop Now</a>
+    <button class="mob-btn" onclick="openMob()" aria-label="Open navigation menu" aria-expanded="false" id="mob-toggle">
+      <svg width="22" height="17" viewBox="0 0 22 17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="0" y1="1" x2="22" y2="1"/><line x1="0" y1="8.5" x2="22" y2="8.5"/><line x1="0" y1="16" x2="22" y2="16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero" aria-label="Hero — Verlane BD">
+  <div class="hero-bg">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="hero-bottom" aria-hidden="true"></div>
+  </div>
+
+  <!-- Watch scene right -->
+  <div class="hero-scene" aria-hidden="true">
+    <div class="watch-scene-wrap">
+      <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+      <div class="orbit orbit-2"></div>
+      <div class="orbit orbit-3"></div>
+      <!-- Hero Watch SVG — large showcase timepiece -->
+      <div class="watch-body">
+        <svg viewBox="0 0 420 530" width="100%" style="overflow:visible;">
+          <defs>
+            <radialGradient id="hf" cx="38%" cy="35%">
+              <stop offset="0%" stop-color="#1e1c14"/>
+              <stop offset="100%" stop-color="#06050100"/>
+            </radialGradient>
+            <linearGradient id="hc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2e2c22"/>
+              <stop offset="100%" stop-color="#141210"/>
+            </linearGradient>
+            <linearGradient id="hb" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d4b060"/>
+              <stop offset="40%" stop-color="#c9a84c"/>
+              <stop offset="70%" stop-color="#9a7828"/>
+              <stop offset="100%" stop-color="#d4b060"/>
+            </linearGradient>
+            <linearGradient id="hs1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a1814"/>
+              <stop offset="100%" stop-color="#0c0a08"/>
+            </linearGradient>
+          </defs>
+          <!-- Strap top -->
+          <path d="M172 100 Q178 55 181 18 L239 18 Q242 55 248 100 Z" fill="url(#hs1)"/>
+          <rect x="184" y="30" width="52" height="6" rx="3" fill="rgba(0,0,0,.45)"/>
+          <rect x="184" y="46" width="52" height="6" rx="3" fill="rgba(0,0,0,.35)"/>
+          <rect x="184" y="62" width="52" height="6" rx="3" fill="rgba(0,0,0,.25)"/>
+          <!-- Case -->
+          <rect x="126" y="92" width="168" height="346" rx="56" fill="url(#hc)"/>
+          <rect x="130" y="96" width="160" height="338" rx="53" fill="none" stroke="url(#hb)" stroke-width="3.5"/>
+          <!-- Crown -->
+          <rect x="291" y="230" width="18" height="60" rx="7" fill="#1e1c18" stroke="rgba(201,168,76,.28)" stroke-width=".8"/>
+          <!-- Watch face outer -->
+          <rect x="140" y="106" width="140" height="308" rx="44" fill="url(#hf)"/>
+          <rect x="145" y="111" width="130" height="298" rx="40" fill="none" stroke="rgba(201,168,76,.07)" stroke-width=".5"/>
+          <rect x="152" y="118" width="116" height="284" rx="36" fill="none" stroke="rgba(201,168,76,.04)" stroke-width=".5"/>
+          <!-- Hour markers -->
+          <rect x="203" y="126" width="14" height="22" rx="2.5" fill="rgba(201,168,76,.88)"/>
+          <rect x="261" y="248" width="22" height="14" rx="2.5" fill="rgba(201,168,76,.68)"/>
+          <rect x="203" y="378" width="14" height="22" rx="2.5" fill="rgba(201,168,76,.68)"/>
+          <rect x="137" y="248" width="22" height="14" rx="2.5" fill="rgba(201,168,76,.68)"/>
+          <!-- Minor indices -->
+          <rect x="204" y="127" width="10" height="13" rx="1.5" fill="rgba(201,168,76,.32)" transform="rotate(30,210,265)"/>
+          <rect x="204" y="127" width="10" height="13" rx="1.5" fill="rgba(201,168,76,.32)" transform="rotate(60,210,265)"/>
+          <rect x="204" y="127" width="10" height="13" rx="1.5" fill="rgba(201,168,76,.32)" transform="rotate(120,210,265)"/>
+          <rect x="204" y="127" width="10" height="13" rx="1.5" fill="rgba(201,168,76,.32)" transform="rotate(150,210,265)"/>
+          <rect x="204" y="127" width="10" height="13" rx="1.5" fill="rgba(201,168,76,.32)" transform="rotate(210,210,265)"/>
+          <rect x="204" y="127" width="10" height="13" rx="1.5" fill="rgba(201,168,76,.32)" transform="rotate(240,210,265)"/>
+          <rect x="204" y="127" width="10" height="13" rx="1.5" fill="rgba(201,168,76,.32)" transform="rotate(300,210,265)"/>
+          <rect x="204" y="127" width="10" height="13" rx="1.5" fill="rgba(201,168,76,.32)" transform="rotate(330,210,265)"/>
+          <!-- Brand text -->
+          <text x="210" y="220" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="400" fill="rgba(201,168,76,.55)" letter-spacing="3">VERLANE</text>
+          <text x="210" y="238" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" font-weight="300" fill="rgba(196,191,176,.18)" letter-spacing="5">BANGLADESH</text>
+          <!-- Sub-dial date -->
+          <ellipse cx="255" cy="290" rx="24" ry="16" fill="rgba(0,0,0,.38)" stroke="rgba(201,168,76,.1)" stroke-width=".5"/>
+          <text x="255" y="293" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" font-weight="300" fill="rgba(201,168,76,.6)" letter-spacing="1" id="date-num">28</text>
+          <!-- Watch hands -->
+          <g id="h-hand" transform="rotate(0,210,265)">
+            <rect x="206.5" y="182" width="7" height="85" rx="3.5" fill="#e8d5a0"/>
+            <rect x="207" y="180" width="6" height="6" rx="1" fill="rgba(201,168,76,.8)"/>
+          </g>
+          <g id="m-hand" transform="rotate(0,210,265)">
+            <rect x="208.5" y="152" width="4" height="115" rx="2" fill="#f0ece0"/>
+          </g>
+          <g id="s-hand" transform="rotate(0,210,265)">
+            <line x1="210" y1="142" x2="210" y2="320" stroke="#c9a84c" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="210" cy="304" r="3" fill="#c9a84c"/>
+          </g>
+          <!-- Center cap -->
+          <circle cx="210" cy="265" r="8" fill="#c9a84c"/>
+          <circle cx="210" cy="265" r="4.5" fill="#161410"/>
+          <circle cx="210" cy="265" r="1.8" fill="#c9a84c"/>
+          <!-- Sapphire crystal light -->
+          <ellipse cx="175" cy="180" rx="32" ry="14" fill="rgba(255,255,255,.015)" transform="rotate(-30,175,180)"/>
+          <!-- Strap bottom -->
+          <path d="M172 440 Q178 478 181 510 L239 510 Q242 478 248 440 Z" fill="#0e0c0a"/>
+          <rect x="184" y="462" width="52" height="6" rx="3" fill="rgba(201,168,76,.07)"/>
+          <rect x="184" y="478" width="52" height="6" rx="3" fill="rgba(201,168,76,.05)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero text left -->
+  <div class="hero-text">
+    <div class="hero-label">
+      <span class="eyebrow-line" style="width:1.5rem;"></span>
+      Premium Timepieces — 2025
+    </div>
+    <h1 class="hero-h1">
+      <em>Time</em> is the<br>
+      <strong>Only True</strong>
+      Luxury.
+    </h1>
+    <p class="hero-desc">
+      Bangladesh's most prestigious destination for the world's finest wristwatches. Curated for those who understand that a watch is not worn — it is owned.
+    </p>
+    <div class="hero-actions">
+      <a href="#shop" class="btn-gold">
+        <span>Explore the Collection</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile-only watch display — shown below hero text on small screens -->
+  <div class="hero-watch-mobile" aria-hidden="true">
+    <div style="position:relative;">
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;border:1px solid rgba(201,168,76,.06);pointer-events:none;"></div>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;border:1px solid rgba(201,168,76,.04);pointer-events:none;"></div>
+      <svg viewBox="0 0 280 360" width="200" style="position:relative;z-index:1;">
+        <defs>
+          <radialGradient id="mhf" cx="38%" cy="35%">
+            <stop offset="0%" stop-color="#1e1c14"/><stop offset="100%" stop-color="#060500"/>
+          </radialGradient>
+          <linearGradient id="mhc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2e2c22"/><stop offset="100%" stop-color="#141210"/>
+          </linearGradient>
+          <linearGradient id="mhb" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d4b060"/><stop offset="40%" stop-color="#c9a84c"/><stop offset="70%" stop-color="#9a7828"/><stop offset="100%" stop-color="#d4b060"/>
+          </linearGradient>
+          <linearGradient id="mhs" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1814"/><stop offset="100%" stop-color="#0c0a08"/>
+          </linearGradient>
+        </defs>
+        <path d="M115 68 Q119 38 121 12 L159 12 Q161 38 165 68 Z" fill="url(#mhs)"/>
+        <rect x="84" y="62" width="112" height="234" rx="38" fill="url(#mhc)"/>
+        <rect x="87" y="65" width="106" height="228" rx="35" fill="none" stroke="url(#mhb)" stroke-width="2.5"/>
+        <rect x="193" y="156" width="12" height="40" rx="5" fill="#1e1c18" stroke="rgba(201,168,76,.25)" stroke-width=".6"/>
+        <rect x="94" y="72" width="92" height="212" rx="30" fill="url(#mhf)"/>
+        <rect x="98" y="76" width="84" height="204" rx="27" fill="none" stroke="rgba(201,168,76,.06)" stroke-width=".5"/>
+        <rect x="136" y="84" width="9" height="15" rx="1.8" fill="rgba(201,168,76,.85)"/>
+        <rect x="174" y="169" width="15" height="9" rx="1.8" fill="rgba(201,168,76,.65)"/>
+        <rect x="136" y="255" width="9" height="15" rx="1.8" fill="rgba(201,168,76,.65)"/>
+        <rect x="91" y="169" width="15" height="9" rx="1.8" fill="rgba(201,168,76,.65)"/>
+        <rect x="137" y="85" width="7" height="9" rx="1" fill="rgba(201,168,76,.28)" transform="rotate(30,140,178)"/>
+        <rect x="137" y="85" width="7" height="9" rx="1" fill="rgba(201,168,76,.28)" transform="rotate(60,140,178)"/>
+        <rect x="137" y="85" width="7" height="9" rx="1" fill="rgba(201,168,76,.28)" transform="rotate(120,140,178)"/>
+        <rect x="137" y="85" width="7" height="9" rx="1" fill="rgba(201,168,76,.28)" transform="rotate(150,140,178)"/>
+        <rect x="137" y="85" width="7" height="9" rx="1" fill="rgba(201,168,76,.28)" transform="rotate(210,140,178)"/>
+        <rect x="137" y="85" width="7" height="9" rx="1" fill="rgba(201,168,76,.28)" transform="rotate(240,140,178)"/>
+        <rect x="137" y="85" width="7" height="9" rx="1" fill="rgba(201,168,76,.28)" transform="rotate(300,140,178)"/>
+        <rect x="137" y="85" width="7" height="9" rx="1" fill="rgba(201,168,76,.28)" transform="rotate(330,140,178)"/>
+        <text x="140" y="148" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" font-weight="400" fill="rgba(201,168,76,.52)" letter-spacing="2">VERLANE</text>
+        <text x="140" y="162" text-anchor="middle" font-family="Outfit,sans-serif" font-size="6" font-weight="300" fill="rgba(196,191,176,.15)" letter-spacing="3.5">BANGLADESH</text>
+        <ellipse cx="168" cy="196" rx="16" ry="11" fill="rgba(0,0,0,.38)" stroke="rgba(201,168,76,.1)" stroke-width=".5"/>
+        <text x="168" y="199.5" text-anchor="middle" font-family="Outfit,sans-serif" font-size="6.5" font-weight="300" fill="rgba(201,168,76,.6)" letter-spacing="1" id="mob-date-num">28</text>
+        <g id="mob-h-hand" transform="rotate(0,140,178)">
+          <rect x="137.5" y="122" width="5" height="58" rx="2.5" fill="#e8d5a0"/>
+        </g>
+        <g id="mob-m-hand" transform="rotate(0,140,178)">
+          <rect x="139" y="104" width="3.5" height="76" rx="1.8" fill="#f0ece0"/>
+        </g>
+        <g id="mob-s-hand" transform="rotate(0,140,178)">
+          <line x1="140" y1="96" x2="140" y2="216" stroke="#c9a84c" stroke-width="1.1" stroke-linecap="round"/>
+          <circle cx="140" cy="204" r="2.2" fill="#c9a84c"/>
+        </g>
+        <circle cx="140" cy="178" r="5.5" fill="#c9a84c"/>
+        <circle cx="140" cy="178" r="3" fill="#161410"/>
+        <circle cx="140" cy="178" r="1.2" fill="#c9a84c"/>
+        <ellipse cx="118" cy="116" rx="20" ry="10" fill="rgba(255,255,255,.012)" transform="rotate(-30,118,116)"/>
+        <path d="M115 296 Q119 320 121 342 L159 342 Q161 320 165 296 Z" fill="#0e0c0a"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll to Discover</span>
+  </div>
+</section>
+
+<!-- ═══════ TICKER ═══════ -->
+<div class="ticker" aria-hidden="true" role="marquee">
+  <div class="ticker-track" id="ticker-track">
+    <div class="ticker-item">
+      <span class="ticker-word">Free Insured Shipping</span><span class="ticker-dot"></span>
+      <span class="ticker-word">100% Authentic Watches</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Official Warranty</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Expert Consultation</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Cash on Delivery</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Nationwide Delivery</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Zero Return Policy</span><span class="ticker-dot"></span>
+    </div>
+    <div class="ticker-item" aria-hidden="true">
+      <span class="ticker-word">Free Insured Shipping</span><span class="ticker-dot"></span>
+      <span class="ticker-word">100% Authentic Watches</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Official Warranty</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Expert Consultation</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Cash on Delivery</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Nationwide Delivery</span><span class="ticker-dot"></span>
+      <span class="ticker-word">Zero Return Policy</span><span class="ticker-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FEATURED COLLECTIONS ═══════ -->
+<section id="shop" class="section-pad" style="background:var(--ink);">
+  <div class="max-w">
+    <div class="shop-header" style="display:grid;grid-template-columns:1fr auto;align-items:flex-end;gap:2rem;margin-bottom:4rem;">
+      <div class="reveal">
+        <div class="section-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">Curated Excellence</span>
+        </div>
+        <h2 class="section-title">Featured <em>Collection</em></h2>
+      </div>
+      <div class="reveal" style="text-align:right;padding-bottom:.5rem;">
+        <div class="filt-btn-wrap" style="display:flex;gap:.5rem;align-items:center;margin-bottom:1rem;justify-content:flex-end;flex-wrap:wrap;">
+          <button onclick="filterWatch(this,'all')" class="filt-btn active-filt" style="background:var(--gold);color:var(--ink);border:1px solid var(--gold);">All</button>
+          <button onclick="filterWatch(this,'luxury')" class="filt-btn" style="background:transparent;color:var(--stone);border:1px solid rgba(201,168,76,.15);">Luxury</button>
+          <button onclick="filterWatch(this,'sport')" class="filt-btn" style="background:transparent;color:var(--stone);border:1px solid rgba(201,168,76,.15);">Sport</button>
+          <button onclick="filterWatch(this,'dress')" class="filt-btn" style="background:transparent;color:var(--stone);border:1px solid rgba(201,168,76,.15);">Dress</button>
+        </div>
+        <a href="wristlab-shop-v2__fina_.html" style="font-family:var(--sans);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,168,76,.3);padding-bottom:.2rem;">View All →</a>
+      </div>
+    </div>
+
+    <div class="products-grid reveal">
+      <!-- Card 1 — Dark Grand Complication -->
+      <div class="product-card">
+        <div class="product-badge">Bestseller</div>
+        <div class="product-card-inner">
+          <div class="product-visual">
+            <svg viewBox="0 0 220 290" width="190" style="overflow:visible;" role="img" aria-label="Chrono Noir Grand watch illustration">
+              <defs>
+                <radialGradient id="f1" cx="38%" cy="35%"><stop offset="0%" stop-color="#1e1c14"/><stop offset="100%" stop-color="#080700"/></radialGradient>
+                <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a2820"/><stop offset="100%" stop-color="#141210"/></linearGradient>
+                <linearGradient id="bz1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4b060"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#8a6820"/></linearGradient>
+              </defs>
+              <path d="M90 65 Q94 30 96 8 L124 8 Q126 30 130 65 Z" fill="#141210"/>
+              <rect x="62" y="60" width="96" height="170" rx="30" fill="url(#c1)"/>
+              <rect x="65" y="63" width="90" height="164" rx="28" fill="none" stroke="url(#bz1)" stroke-width="2"/>
+              <rect x="157" y="128" width="10" height="34" rx="3.5" fill="#1a1814" stroke="rgba(201,168,76,.3)" stroke-width=".5"/>
+              <rect x="72" y="70" width="76" height="156" rx="24" fill="url(#f1)"/>
+              <rect x="76" y="74" width="68" height="148" rx="22" fill="none" stroke="rgba(201,168,76,.06)" stroke-width=".5"/>
+              <rect x="107" y="79" width="6" height="10" rx="1" fill="rgba(201,168,76,.75)"/>
+              <rect x="148" y="140" width="10" height="6" rx="1" fill="rgba(201,168,76,.5)"/>
+              <rect x="107" y="211" width="6" height="10" rx="1" fill="rgba(201,168,76,.5)"/>
+              <rect x="62" y="140" width="10" height="6" rx="1" fill="rgba(201,168,76,.5)"/>
+              <rect x="108" y="80" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(30,110,148)"/>
+              <rect x="108" y="80" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(60,110,148)"/>
+              <rect x="108" y="80" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(120,110,148)"/>
+              <rect x="108" y="80" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(150,110,148)"/>
+              <rect x="108" y="80" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(210,110,148)"/>
+              <rect x="108" y="80" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(240,110,148)"/>
+              <rect x="108" y="80" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(300,110,148)"/>
+              <rect x="108" y="80" width="4" height="6" rx=".5" fill="rgba(201,168,76,.2)" transform="rotate(330,110,148)"/>
+              <text x="110" y="122" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="7" font-weight="300" fill="rgba(201,168,76,.5)" letter-spacing="2">VERLANE</text>
+              <ellipse cx="110" cy="170" rx="16" ry="11" fill="rgba(0,0,0,.35)" stroke="rgba(201,168,76,.12)" stroke-width=".5"/>
+              <text x="110" y="173.5" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5.5" fill="rgba(201,168,76,.6)" letter-spacing="1">DATE</text>
+              <line x1="110" y1="148" x2="110" y2="100" stroke="#e8d5a0" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="110" y1="148" x2="132" y2="148" stroke="#e8d5a0" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="110" y1="148" x2="104" y2="96" stroke="#c9a84c" stroke-width="1" stroke-linecap="round"/>
+              <circle cx="110" cy="148" r="3.5" fill="#c9a84c"/>
+              <circle cx="110" cy="148" r="1.5" fill="#0c0b08"/>
+              <path d="M90 230 Q94 260 96 282 L124 282 Q126 260 130 230 Z" fill="#0e0d0a"/>
+            </svg>
+          </div>
+          <div>
+            <p class="product-name">Chrono Noir Grand</p>
+            <p class="product-spec">Swiss Automatic · Sapphire Crystal · 42mm</p>
+            <div class="product-footer">
+              <div><p class="product-price-label">Starting from</p><p class="product-price">৳45,000</p></div>
+              <button class="add-btn" aria-label="Add Chrono Noir Grand to cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Champagne Gold Dress -->
+      <div class="product-card">
+        <div class="product-badge" style="background:var(--ink3);color:var(--gold);border:1px solid rgba(201,168,76,.25);">Limited</div>
+        <div class="product-card-inner">
+          <div class="product-visual">
+            <svg viewBox="0 0 220 290" width="190" style="overflow:visible;" role="img" aria-label="Aurum Dress Classic watch illustration">
+              <defs>
+                <radialGradient id="f2" cx="38%" cy="35%"><stop offset="0%" stop-color="#2a2418"/><stop offset="100%" stop-color="#120e06"/></radialGradient>
+                <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9a84c"/><stop offset="30%" stop-color="#a8832a"/><stop offset="100%" stop-color="#7a5c18"/></linearGradient>
+                <linearGradient id="st2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a2010"/><stop offset="100%" stop-color="#100c04"/></linearGradient>
+              </defs>
+              <path d="M90 65 Q94 30 96 8 L124 8 Q126 30 130 65 Z" fill="url(#st2)"/>
+              <rect x="62" y="60" width="96" height="170" rx="30" fill="url(#c2)" opacity=".9"/>
+              <rect x="65" y="63" width="90" height="164" rx="28" fill="none" stroke="rgba(255,240,180,.3)" stroke-width="1"/>
+              <rect x="157" y="128" width="10" height="34" rx="3.5" fill="#c9a84c" stroke="rgba(255,240,180,.4)" stroke-width=".5"/>
+              <rect x="72" y="70" width="76" height="156" rx="24" fill="url(#f2)"/>
+              <rect x="76" y="74" width="68" height="148" rx="22" fill="none" stroke="rgba(201,168,76,.12)" stroke-width=".5"/>
+              <text x="110" y="89" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" font-weight="300" fill="rgba(201,168,76,.8)">XII</text>
+              <text x="150" y="152" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" font-weight="300" fill="rgba(201,168,76,.65)">III</text>
+              <text x="110" y="218" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" font-weight="300" fill="rgba(201,168,76,.65)">VI</text>
+              <text x="70" y="152" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" font-weight="300" fill="rgba(201,168,76,.65)">IX</text>
+              <text x="110" y="120" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6.5" font-style="italic" fill="rgba(201,168,76,.5)" letter-spacing="1.5">Verlane</text>
+              <line x1="110" y1="148" x2="110" y2="106" stroke="#f5ead0" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="110" y1="148" x2="128" y2="148" stroke="#f5ead0" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="110" y1="148" x2="108" y2="100" stroke="rgba(201,168,76,.9)" stroke-width=".8"/>
+              <circle cx="110" cy="148" r="2.5" fill="#c9a84c"/>
+              <path d="M90 230 Q94 260 96 282 L124 282 Q126 260 130 230 Z" fill="#0e0a04"/>
+            </svg>
+          </div>
+          <div>
+            <p class="product-name">Aurum Dress Classic</p>
+            <p class="product-spec">Japanese Quartz · Gold PVD Case · 38mm</p>
+            <div class="product-footer">
+              <div><p class="product-price-label">Starting from</p><p class="product-price">৳28,500</p></div>
+              <button class="add-btn" aria-label="Add Aurum Dress Classic to cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Deep Blue Sport -->
+      <div class="product-card">
+        <div class="product-badge">New Arrival</div>
+        <div class="product-card-inner">
+          <div class="product-visual">
+            <svg viewBox="0 0 220 290" width="190" style="overflow:visible;" role="img" aria-label="Veloce Chrono Pro watch illustration">
+              <defs>
+                <radialGradient id="f3" cx="35%" cy="32%"><stop offset="0%" stop-color="#0d1828"/><stop offset="100%" stop-color="#050a12"/></radialGradient>
+                <linearGradient id="c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e2530"/><stop offset="100%" stop-color="#0a0d14"/></linearGradient>
+                <linearGradient id="bz3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4a6080"/><stop offset="50%" stop-color="#2a4060"/><stop offset="100%" stop-color="#1a2840"/></linearGradient>
+              </defs>
+              <path d="M88 60 Q92 28 94 8 L126 8 Q128 28 132 60 Z" fill="#0e1018"/>
+              <rect x="60" y="56" width="100" height="178" rx="18" fill="url(#c3)"/>
+              <rect x="63" y="59" width="94" height="172" rx="16" fill="none" stroke="url(#bz3)" stroke-width="1.5"/>
+              <rect x="158" y="96" width="10" height="16" rx="3" fill="#151820" stroke="rgba(74,96,128,.3)" stroke-width=".5"/>
+              <rect x="158" y="118" width="10" height="16" rx="3" fill="#151820" stroke="rgba(74,96,128,.3)" stroke-width=".5"/>
+              <rect x="158" y="160" width="10" height="34" rx="3" fill="#151820" stroke="rgba(74,96,128,.3)" stroke-width=".5"/>
+              <rect x="68" y="64" width="84" height="162" rx="14" fill="none" stroke="rgba(74,96,128,.12)" stroke-width=".5"/>
+              <rect x="72" y="68" width="76" height="154" rx="12" fill="url(#f3)"/>
+              <rect x="107" y="77" width="6" height="12" rx="1" fill="rgba(201,168,76,.9)"/>
+              <rect x="145" y="139" width="12" height="6" rx="1" fill="rgba(201,168,76,.7)"/>
+              <rect x="107" y="211" width="6" height="12" rx="1" fill="rgba(201,168,76,.7)"/>
+              <rect x="63" y="139" width="12" height="6" rx="1" fill="rgba(201,168,76,.7)"/>
+              <ellipse cx="90" cy="145" rx="12" ry="12" fill="rgba(0,0,0,.4)" stroke="rgba(74,96,128,.15)" stroke-width=".5"/>
+              <ellipse cx="130" cy="145" rx="12" ry="12" fill="rgba(0,0,0,.4)" stroke="rgba(74,96,128,.15)" stroke-width=".5"/>
+              <text x="90" y="148.5" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5" fill="rgba(74,96,128,.6)" letter-spacing=".5">60</text>
+              <text x="130" y="148.5" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5" fill="rgba(74,96,128,.6)" letter-spacing=".5">30</text>
+              <text x="110" y="120" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6.5" fill="rgba(201,168,76,.4)" letter-spacing="2">VERLANE</text>
+              <line x1="110" y1="145" x2="110" y2="99" stroke="#e8d5a0" stroke-width="3" stroke-linecap="round"/>
+              <line x1="110" y1="145" x2="133" y2="145" stroke="#e8d5a0" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="110" y1="145" x2="107" y2="95" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="110" cy="145" r="4" fill="#c9a84c"/>
+              <circle cx="110" cy="145" r="2" fill="#050a12"/>
+              <path d="M88 234 Q92 262 94 282 L126 282 Q128 262 132 234 Z" fill="#0a0c10"/>
+            </svg>
+          </div>
+          <div>
+            <p class="product-name">Veloce Chrono Pro</p>
+            <p class="product-spec">Swiss Chronograph · 200M · 44mm</p>
+            <div class="product-footer">
+              <div><p class="product-price-label">Starting from</p><p class="product-price">৳38,000</p></div>
+              <button class="add-btn" aria-label="Add Veloce Chrono Pro to cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 — Moon Phase -->
+      <div class="product-card">
+        <div class="product-badge" style="background:transparent;color:var(--gold);border:1px solid rgba(201,168,76,.3);">Exclusive</div>
+        <div class="product-card-inner">
+          <div class="product-visual">
+            <svg viewBox="0 0 220 290" width="190" style="overflow:visible;" role="img" aria-label="Lunar Complications watch illustration">
+              <defs>
+                <radialGradient id="f4" cx="40%" cy="38%"><stop offset="0%" stop-color="#1a1420"/><stop offset="100%" stop-color="#080510"/></radialGradient>
+                <linearGradient id="c4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a2030"/><stop offset="100%" stop-color="#100c18"/></linearGradient>
+                <linearGradient id="bz4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4b060"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#8a6820"/></linearGradient>
+              </defs>
+              <path d="M90 65 Q94 30 96 8 L124 8 Q126 30 130 65 Z" fill="#10080c"/>
+              <rect x="62" y="60" width="96" height="170" rx="30" fill="url(#c4)"/>
+              <rect x="65" y="63" width="90" height="164" rx="28" fill="none" stroke="url(#bz4)" stroke-width="2"/>
+              <rect x="157" y="128" width="10" height="34" rx="3.5" fill="#1a1020" stroke="rgba(201,168,76,.3)" stroke-width=".5"/>
+              <rect x="72" y="70" width="76" height="156" rx="24" fill="url(#f4)"/>
+              <circle cx="88" cy="90" r=".8" fill="rgba(255,255,255,.4)"/>
+              <circle cx="120" cy="82" r=".6" fill="rgba(255,255,255,.3)"/>
+              <circle cx="135" cy="96" r=".8" fill="rgba(255,255,255,.35)"/>
+              <circle cx="100" cy="100" r=".5" fill="rgba(255,255,255,.25)"/>
+              <circle cx="78" cy="110" r=".7" fill="rgba(255,255,255,.3)"/>
+              <rect x="107" y="79" width="6" height="10" rx="1" fill="rgba(201,168,76,.75)"/>
+              <rect x="148" y="140" width="10" height="6" rx="1" fill="rgba(201,168,76,.55)"/>
+              <rect x="107" y="211" width="6" height="10" rx="1" fill="rgba(201,168,76,.55)"/>
+              <rect x="62" y="140" width="10" height="6" rx="1" fill="rgba(201,168,76,.55)"/>
+              <text x="110" y="120" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="6.5" fill="rgba(201,168,76,.45)" letter-spacing="2">VERLANE</text>
+              <!-- Moon phase aperture -->
+              <ellipse cx="110" cy="175" rx="20" ry="14" fill="rgba(0,0,0,.5)" stroke="rgba(201,168,76,.15)" stroke-width=".5"/>
+              <circle cx="104" cy="175" r="10" fill="#c9a84c" opacity=".45"/>
+              <circle cx="110" cy="175" r="8.5" fill="#080510"/>
+              <circle cx="100" cy="170" r=".6" fill="rgba(255,255,255,.5)"/>
+              <circle cx="118" cy="172" r=".5" fill="rgba(255,255,255,.4)"/>
+              <circle cx="115" cy="180" r=".7" fill="rgba(255,255,255,.35)"/>
+              <line x1="110" y1="148" x2="110" y2="100" stroke="#e8d5a0" stroke-width="2" stroke-linecap="round"/>
+              <line x1="110" y1="148" x2="130" y2="148" stroke="#e8d5a0" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="110" y1="148" x2="106" y2="95" stroke="#c9a84c" stroke-width=".9" stroke-linecap="round"/>
+              <circle cx="110" cy="148" r="3" fill="#c9a84c"/>
+              <circle cx="110" cy="148" r="1.4" fill="#0c0818"/>
+              <path d="M90 230 Q94 260 96 282 L124 282 Q126 260 130 230 Z" fill="#100820"/>
+            </svg>
+          </div>
+          <div>
+            <p class="product-name">Lunar Complications</p>
+            <p class="product-spec">Swiss Moon Phase · Sapphire Caseback · 40mm</p>
+            <div class="product-footer">
+              <div><p class="product-price-label">Starting from</p><p class="product-price">৳62,000</p></div>
+              <button class="add-btn" aria-label="Add Lunar Complications to cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROMO BANNER ═══════ -->
+<section class="section-pad-sm" style="background:var(--ink);" id="sale-banner" data-sale-active="true" data-sale-end="2025-08-15T23:59:59">
+  <div class="max-w">
+    <div class="promo-banner reveal">
+      <div class="promo-noise" aria-hidden="true"></div>
+      <div class="promo-accent" aria-hidden="true"></div>
+      <div class="promo-inner">
+        <div>
+          <div class="section-eyebrow" style="margin-bottom:1.25rem;">
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">Limited Time · Eid 2025</span>
+          </div>
+          <p class="promo-offer">Up to <em>25%</em><br>Exclusively Yours.</p>
+          <p class="promo-desc">Celebrate with a timepiece that endures lifetimes. Select pieces from our Eid Collection at rare reduced prices — available while stocks last.</p>
+          <div style="margin-top:2rem;">
+            <a href="#shop" class="btn-gold"><span>Claim Your Timepiece</span></a>
+          </div>
+        </div>
+        <div class="countdown-box">
+          <p class="countdown-label">Offer Concludes In</p>
+          <div class="countdown-digits" id="countdown" aria-live="polite" aria-atomic="true">--:--:--</div>
+          <div class="countdown-units" id="countdown-units" aria-hidden="true">
+            <span class="countdown-unit">Hours</span>
+            <span class="countdown-unit">Min</span>
+            <span class="countdown-unit">Sec</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TRUST ═══════ -->
+<div class="trust-grid" style="background:var(--ink2);" role="list" aria-label="Trust and service guarantees">
+  <div class="trust-cell reveal" role="listitem">
+    <div class="trust-icon-wrap" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div class="trust-title">Delivery All Over Bangladesh</div>
+    <div class="trust-desc">Complimentary insured shipping on all orders over ৳5,000. We deliver to every district across Bangladesh.</div>
+  </div>
+  <div class="trust-cell reveal reveal-delay-1" role="listitem">
+    <div class="trust-icon-wrap" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    </div>
+    <div class="trust-title">Expert Support</div>
+    <div class="trust-desc">Personal watch consultants available 7 days a week. We help you find the perfect timepiece.</div>
+  </div>
+  <div class="trust-cell reveal reveal-delay-2" role="listitem">
+    <div class="trust-icon-wrap" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div class="trust-title">Zero Return Policy</div>
+    <div class="trust-desc">All sales are final. Every timepiece is thoroughly inspected and authenticated before dispatch — we stand behind every piece we sell.</div>
+  </div>
+</div>
+
+<!-- ═══════ FOLLOW US ═══════ -->
+<section class="section-pad" style="background:var(--ink);">
+  <div class="max-w">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-eyebrow" style="justify-content:center;"><span class="eyebrow-line"></span><span class="eyebrow-text">@verlanebd</span><span class="eyebrow-line"></span></div>
+      <h2 class="section-title" style="text-align:center;margin-bottom:.5rem;">Follow Our <em>Journey</em></h2>
+      <p class="section-body" style="text-align:center;margin-bottom:2.5rem;">Behind the glass. Stories of craft, time, and obsession.</p>
+      <div style="display:flex;justify-content:center;gap:1.25rem;">
+        <a href="#" class="follow-social-btn" aria-label="Follow Verlane BD on Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a href="#" class="follow-social-btn" aria-label="Follow Verlane BD on Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-gold-bar"></div>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand column -->
+      <div>
+        <div class="footer-logo-main">VERLANE</div>
+        <div class="footer-logo-sub">Bangladesh · Est. 2020</div>
+        <div class="footer-divider"></div>
+        <p class="footer-desc">Bangladesh's most trusted destination for premium and luxury wristwatches. Your wrist deserves the finest.</p>
+        <div class="footer-contact-row">
+          <div class="footer-contact-label">WhatsApp & Call</div>
+          <a href="tel:+8801700000000" class="footer-contact-val">+880 1700-000000</a>
+        </div>
+        <div class="footer-contact-row" style="margin-top:.5rem;">
+          <div class="footer-contact-label">Email</div>
+          <a href="mailto:hello@verlanebd.com" class="footer-contact-val" style="font-size:.8rem;font-family:var(--sans, 'Outfit', sans-serif);color:rgba(138,128,112,.5);letter-spacing:.04em;">hello@verlanebd.com</a>
+        </div>
+        <div class="footer-socials">
+          <a class="footer-social" href="#" aria-label="Verlane BD on Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a class="footer-social" href="#" aria-label="Verlane BD on Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="footer-social" href="#" aria-label="Verlane BD on YouTube">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+          <a class="footer-social" href="#" aria-label="Verlane BD on TikTok">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop column -->
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">All Watches</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Luxury Timepieces</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Sport Watches</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Dress Watches</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Smart Watches</a>
+        <a class="footer-link" href="wristlab-shop-v2__fina_.html">Gift Sets</a>
+      </div>
+
+      <!-- Client Care column -->
+      <div>
+        <div class="footer-col-title">Client Care</div>
+        <a class="footer-link" href="wristlab-contact-v2__final_.html">Contact Us</a>
+        <a class="footer-link" href="wristlab-track-order-v2__final_.html">Track My Order</a>
+        <a class="footer-link" href="javascript:void(0)" style="cursor:default;opacity:0.5;">Return Policy</a>
+        <a class="footer-link" href="javascript:void(0)" style="cursor:default;opacity:0.5;">Warranty</a>
+        <a class="footer-link" href="javascript:void(0)" style="cursor:default;opacity:0.5;">FAQ</a>
+        <!-- Payment methods -->
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(201,168,76,.06);">
+          <div style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(138,128,112,.3);margin-bottom:.9rem;">Accepted Payments</div>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+            <span style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.56rem;letter-spacing:.08em;color:rgba(138,128,112,.38);padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08);">bKash</span>
+            <span style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.56rem;letter-spacing:.08em;color:rgba(138,128,112,.38);padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08);">Nagad</span>
+            <span style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.56rem;letter-spacing:.08em;color:rgba(138,128,112,.38);padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08);">Card</span>
+            <span style="font-family:var(--sans, 'Outfit', sans-serif);font-size:.56rem;letter-spacing:.08em;color:rgba(138,128,112,.38);padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08);">COD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <p class="footer-copy">© 2025 Verlane BD. All rights reserved.</p>
+        <p class="footer-made">Crafted with precision in Bangladesh.</p>
+      </div>
+      <div class="footer-legal">
+        <a href="javascript:void(0)" style="cursor:default;opacity:0.5;">Privacy Policy</a>
+        <a href="terms_of_condition.html">Terms of Use</a>
+        <a href="javascript:void(0)" style="cursor:default;opacity:0.5;">Cookie Policy</a>
+        <a href="javascript:void(0)" style="cursor:default;opacity:0.5;">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Polyfill for Safari (no native requestIdleCallback)
+window.requestIdleCallback = window.requestIdleCallback || function(cb) { return setTimeout(cb, 1); };
+
+// ═══════════════════════════════════════════════════
+// PRIORITY 1: CURSOR — runs IMMEDIATELY (no defer)
+// Everything else waits for window.load
+// ═══════════════════════════════════════════════════
+
+const isTouchDevice = window.matchMedia('(hover: none)').matches;
+if (!isTouchDevice) {
+  const cur = document.getElementById('cursor');
+  const curR = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  let ringStarted = false;
+
+  function animateRing() {
+    rx += (mx - rx) * .22;
+    ry += (my - ry) * .22;
+    curR.style.transform = `translate3d(${rx - 18}px,${ry - 18}px,0)`;
+    requestAnimationFrame(animateRing);
+  }
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.transform = `translate3d(${mx - 3}px,${my - 3}px,0)`;
+    if (!ringStarted) {
+      rx = mx; ry = my;
+      curR.style.transform = `translate3d(${rx - 18}px,${ry - 18}px,0)`;
+      cur.classList.add('visible');
+      curR.classList.add('visible');
+      ringStarted = true;
+      requestAnimationFrame(animateRing);
+    }
+  }, { passive: true });
+
+  // Defer hover listeners — not needed until user interacts
+  requestIdleCallback(() => {
+    document.querySelectorAll('a, button, .product-card, .add-btn, .follow-social-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => { cur.classList.add('active'); curR.classList.add('active'); });
+      el.addEventListener('mouseleave', () => { cur.classList.remove('active'); curR.classList.remove('active'); });
+    });
+  }, { timeout: 2000 });
+}
+
+// Navbar scroll — lightweight, runs immediately
+const nav = document.getElementById('nav');
+let lastScrollY = 0, ticking = false;
+window.addEventListener('scroll', () => {
+  lastScrollY = window.scrollY;
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      nav.classList.toggle('scrolled', lastScrollY > 60);
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+// Mobile menu — functions must be global for onclick handlers
+const mobToggle = document.getElementById('mob-toggle');
+function openMob() {
+  document.getElementById('mob-menu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (mobToggle) mobToggle.setAttribute('aria-expanded', 'true');
+}
+function closeMob() {
+  document.getElementById('mob-menu').classList.remove('open');
+  document.body.style.overflow = '';
+  if (mobToggle) mobToggle.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMob(); });
+
+// Filter buttons — must be global for onclick
+function filterWatch(btn, cat) {
+  document.querySelectorAll('.filt-btn').forEach(b => {
+    b.style.background = 'transparent';
+    b.style.color = 'var(--stone)';
+    b.style.border = '1px solid rgba(201,168,76,.15)';
+  });
+  btn.style.background = 'var(--gold)';
+  btn.style.color = 'var(--ink)';
+  btn.style.border = '1px solid var(--gold)';
+}
+
+// ═══════════════════════════════════════════════════
+// PRIORITY 2: DEFERRED — runs AFTER page fully loads
+// This keeps the first 2-3 seconds free for cursor + rendering
+// ═══════════════════════════════════════════════════
+
+window.addEventListener('load', () => {
+
+  // Unpause CSS animations (orbits + ticker)
+  document.querySelector('.watch-scene-wrap')?.classList.add('orbits-ready');
+  document.querySelector('.ticker')?.classList.add('ticker-ready');
+
+  // Live clock — reduced to 200ms (was 100ms). Second hand still smooth, half the CPU.
+  function tick() {
+    const n = new Date();
+    const h = n.getHours() % 12, m = n.getMinutes(), s = n.getSeconds(), ms = n.getMilliseconds();
+    const sd = s * 6 + ms * .006;
+    const md = m * 6 + s * .1;
+    const hd = h * 30 + m * .5;
+    const hEl = document.getElementById('h-hand');
+    const mEl = document.getElementById('m-hand');
+    const sEl = document.getElementById('s-hand');
+    if (hEl) hEl.setAttribute('transform', `rotate(${hd},210,265)`);
+    if (mEl) mEl.setAttribute('transform', `rotate(${md},210,265)`);
+    if (sEl) sEl.setAttribute('transform', `rotate(${sd},210,265)`);
+    const d = document.getElementById('date-num');
+    if (d) d.textContent = n.getDate();
+    const mhH = document.getElementById('mob-h-hand');
+    const mhM = document.getElementById('mob-m-hand');
+    const mhS = document.getElementById('mob-s-hand');
+    if (mhH) mhH.setAttribute('transform', `rotate(${hd},140,178)`);
+    if (mhM) mhM.setAttribute('transform', `rotate(${md},140,178)`);
+    if (mhS) mhS.setAttribute('transform', `rotate(${sd},140,178)`);
+    const md2 = document.getElementById('mob-date-num');
+    if (md2) md2.textContent = n.getDate();
+  }
+  let clockInterval = setInterval(tick, 200);
+  tick();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInterval(clockInterval);
+    else { clockInterval = setInterval(tick, 200); tick(); }
+  });
+
+  // Sale banner toggle + countdown
+  const saleBanner = document.getElementById('sale-banner');
+  if (saleBanner) {
+    const isActive = saleBanner.getAttribute('data-sale-active') === 'true';
+    if (!isActive) {
+      saleBanner.style.display = 'none';
+    } else {
+      const saleEnd = saleBanner.getAttribute('data-sale-end') || '2025-08-15T23:59:59';
+      function countdown() {
+        const now = new Date(), end = new Date(saleEnd), diff = end - now;
+        const el = document.getElementById('countdown');
+        if (!el) return;
+        if (diff <= 0) { saleBanner.style.display = 'none'; return; }
+        const days = Math.floor(diff / 86400000);
+        const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        const units = document.getElementById('countdown-units');
+        if (days > 0) {
+          el.textContent = `${days}d ${h}:${m}:${s}`;
+          if (units) units.innerHTML = '<span class="countdown-unit">Days</span><span class="countdown-unit">Hrs</span><span class="countdown-unit">Min</span>';
+        } else {
+          el.textContent = `${h}:${m}:${s}`;
+          if (units) units.innerHTML = '<span class="countdown-unit">Hours</span><span class="countdown-unit">Min</span><span class="countdown-unit">Sec</span>';
+        }
+      }
+      setInterval(countdown, 1000); countdown();
+    }
+  }
+
+  // Scroll reveal
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: .06, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+}, { once: true }); // load listener fires once then auto-removes
+
+
+// Search overlay handlers
+function openSearch() {
+  const overlay = document.getElementById('search-overlay');
+  if(overlay) {
+    overlay.classList.add('open');
+    document.getElementById('search-query')?.focus();
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeSearch() {
+  const overlay = document.getElementById('search-overlay');
+  if(overlay) {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeSearch();
+    if(typeof closeMob === 'function') closeMob();
+  }
+});
+
+</script>
+</body>
+</html>
